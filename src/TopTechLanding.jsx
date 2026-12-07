@@ -1,0 +1,679 @@
+import React, { useEffect, useState } from 'react';
+import {
+  BRAND,
+  SLIDESHOW_DATA,
+  STATS_DATA,
+  SERVICES_DATA,
+  ABOUT_US_DATA,
+} from './topTechData';
+import SmartSolutionDropdown from './smartSolutionDropdown';
+import SmartSolutionPage from './smartSolutionPage';
+import LedScreenDropdown from './ledScreenDropdown';
+import LedScreenPage from './ledScreenPage';
+import './TopTechLanding.css';
+import topTechLogo from './assets/topTechLogo.jpg';
+
+export default function TopTechLanding() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeSolutionSlug, setActiveSolutionSlug] = useState(null);
+  const [activeLedSlug, setActiveLedSlug] = useState(null);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    company: '',
+    email: '',
+    service: 'Managed IT & Infrastructure',
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [shakingCardId, setShakingCardId] = useState(null);
+
+  useEffect(() => {
+    if (isPaused || activeSolutionSlug || activeLedSlug) return undefined;
+
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % SLIDESHOW_DATA.length);
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, activeSolutionSlug, activeLedSlug]);
+
+  const handleSelectSolution = (slug) => {
+    setActiveLedSlug(null);
+    setActiveSolutionSlug(slug);
+  };
+
+  const handleSelectLed = (slug) => {
+    setActiveSolutionSlug(null);
+    setActiveLedSlug(slug);
+  };
+
+  const handleBackHome = (hash = '#top') => {
+    setActiveSolutionSlug(null);
+    setActiveLedSlug(null);
+    requestAnimationFrame(() => {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  };
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) =>
+      prev === 0 ? SLIDESHOW_DATA.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % SLIDESHOW_DATA.length);
+  };
+
+  const handleCardClick = (id) => {
+    setShakingCardId(null);
+    requestAnimationFrame(() => {
+      setShakingCardId(id);
+    });
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const currentSlide = SLIDESHOW_DATA[activeSlide];
+
+  return (
+    <div className="tt-page">
+      {/* Sticky Dark Blue Navbar */}
+      <header className="tt-header">
+        <div className="tt-container tt-nav">
+          <a
+            href="#top"
+            className="tt-brand"
+            onClick={(e) => {
+              e.preventDefault();
+              handleBackHome('#top');
+            }}
+          >
+            {BRAND.logo ? (
+              <img
+                src={BRAND.logo}
+                alt={`${BRAND.name} logo`}
+                className="tt-brand-logo"
+              />
+            ) : (
+              <span className="tt-brand-mark">TT</span>
+            )}
+            <span className="tt-brand-text">
+              <strong>{BRAND.name}</strong>
+              <span className="tt-brand-sub">Smart System</span>
+              <small>{BRAND.domain}</small>
+            </span>
+          </a>
+
+          <nav className="tt-nav-links" aria-label="Main navigation">
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#top');
+              }}
+            >
+              Home
+            </a>
+            <a
+              href="#services"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#services');
+              }}
+            >
+              Services
+            </a>
+            <SmartSolutionDropdown
+              activeSlug={activeSolutionSlug}
+              onSelectPage={handleSelectSolution}
+            />
+            <LedScreenDropdown
+              activeSlug={activeLedSlug}
+              onSelectPage={handleSelectLed}
+            />
+            <a
+              href="#why-us"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#why-us');
+              }}
+            >
+              About Us
+            </a>
+          </nav>
+
+          <a
+            href="#contact"
+            className="tt-btn tt-btn-sm tt-btn-primary"
+            onClick={(e) => {
+              e.preventDefault();
+              handleBackHome('#contact');
+            }}
+          >
+            Contact Us
+          </a>
+        </div>
+      </header>
+
+      {/* Active Sub-Page OR Home Main Content */}
+      {activeSolutionSlug ? (
+        <SmartSolutionPage
+          slug={activeSolutionSlug}
+          onSelectPage={handleSelectSolution}
+          onBackHome={(hash) => handleBackHome(hash || '#top')}
+        />
+      ) : activeLedSlug ? (
+        <LedScreenPage
+          slug={activeLedSlug}
+          onSelectPage={handleSelectLed}
+          onBackHome={(hash) => handleBackHome(hash || '#top')}
+        />
+      ) : (
+        <main className="tt-main-content">
+          {/* Auto-Sliding Modern Showcase (Plain Background + Image Inside Card) */}
+          <section
+            id="top"
+            className="tt-hero-slider"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            aria-label="Featured Smart Solutions Slideshow"
+          >
+            <div className="tt-container tt-slide-content-wrap">
+              <div className="tt-slide-glass">
+                <div className="tt-slide-card-bg-layers" aria-hidden="true">
+                  {SLIDESHOW_DATA.map((slide, index) => (
+                    <div
+                      key={slide.id}
+                      className={`tt-slide-card-bg${
+                        index === activeSlide ? ' is-active' : ''
+                      }`}
+                      style={{ backgroundImage: `url(${slide.image})` }}
+                    />
+                  ))}
+                  <div className="tt-slide-card-overlay" />
+                </div>
+
+                <div className="tt-slide-glass-inner">
+                  <span className="tt-slide-pill">{currentSlide.tag}</span>
+                  <h1 className="tt-slide-title">{currentSlide.title}</h1>
+                  <p className="tt-slide-sub">{currentSlide.subtitle}</p>
+
+                  <div className="tt-slide-badges">
+                    {currentSlide.highlights.map((item) => (
+                      <span key={item} className="tt-slide-badge">
+                        ✓ {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="tt-slide-actions">
+                    <a
+                      href={currentSlide.ctaHref}
+                      className="tt-btn tt-btn-primary"
+                    >
+                      {currentSlide.ctaText}
+                    </a>
+                    <a href="#contact" className="tt-btn tt-btn-slide-ghost">
+                      Request Consultation
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slide Selector Strip */}
+              <div
+                className="tt-slide-thumbnails"
+                role="tablist"
+                aria-label="Choose slide"
+              >
+                {SLIDESHOW_DATA.map((slide, index) => {
+                  const isActive = index === activeSlide;
+                  const shortLabel = slide.tag.replace(/^\d+\s*•\s*/, '');
+
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveSlide(index)}
+                      className={`tt-thumb-btn${isActive ? ' is-active' : ''}`}
+                    >
+                      <span className="tt-thumb-num">0{index + 1}</span>
+                      <span className="tt-thumb-label">{shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Prev / Next Arrows */}
+            <button
+              type="button"
+              className="tt-arrow-btn tt-arrow-prev"
+              onClick={handlePrevSlide}
+              aria-label="Previous slide"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="tt-arrow-btn tt-arrow-next"
+              onClick={handleNextSlide}
+              aria-label="Next slide"
+            >
+              ›
+            </button>
+
+            {/* Bottom Progress Dots */}
+            <div className="tt-slide-dots">
+              {SLIDESHOW_DATA.map((slide, index) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  aria-label={`Go to slide ${index + 1}`}
+                  onClick={() => setActiveSlide(index)}
+                  className={`tt-dot-btn${
+                    index === activeSlide ? ' is-active' : ''
+                  }`}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* Mission, Vision & Values Strip */}
+          {/* <section className="tt-stats tt-mvv-section">
+            <div className="tt-container tt-stats-grid tt-mvv-grid">
+              {STATS_DATA.map((stat) => {
+                const key = stat.value.toLowerCase();
+
+                return (
+                  <div
+                    key={stat.value}
+                    className={`tt-stat-item tt-mvv-card tt-mvv-${key}`}
+                  >
+                    <strong className="tt-mvv-title">{stat.value}</strong>
+
+                    {Array.isArray(stat.items) ? (
+                      <div className="tt-mvv-tags">
+                        {stat.items.map((item) => (
+                          <span key={item} className="tt-mvv-tag">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="tt-mvv-desc">{stat.label}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section> */}
+
+          {/* Services Section */}
+          <section id="services" className="tt-section">
+            <div className="tt-container">
+              <div className="tt-section-head">
+                <span className="tt-eyebrow">CORE CAPABILITIES</span>
+                <h2>End-to-End Technology Solutions</h2>
+                <p>
+                  Modern IT services built to keep your systems fast, secure, and
+                  aligned with Saudi enterprise standards.
+                </p>
+              </div>
+
+              <div className="tt-services-grid">
+                {SERVICES_DATA.map((service) => {
+                  const isShaking = shakingCardId === service.id;
+
+                  return (
+                    <article
+                      key={service.id}
+                      id={service.id}
+                      onClick={() => handleCardClick(service.id)}
+                      onAnimationEnd={() => {
+                        if (isShaking) setShakingCardId(null);
+                      }}
+                      className={`tt-service-card tt-service-card--bg${
+                        isShaking ? ' tt-shake' : ''
+                      }`}
+                      style={{
+                        backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.55) 55%, rgba(7, 11, 20, 0.82) 100%), url(${service.image})`,
+                      }}
+                    >
+                      <div className="tt-service-code">{service.code}</div>
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
+                      <ul className="tt-service-points">
+                        {service.points.map((pt) => (
+                          <li key={pt}>• {pt}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* About Us Section */}
+          <section
+            id="why-us"
+            className="tt-section tt-section-alt tt-about-section"
+          >
+            <div className="tt-container">
+              <div className="tt-about-header">
+                <span className="tt-eyebrow">{ABOUT_US_DATA.eyebrow}</span>
+                <h2>{ABOUT_US_DATA.heading}</h2>
+              </div>
+
+              <div className="tt-about-feature-grid">
+                <div className="tt-about-story">
+                  {ABOUT_US_DATA.paragraphs.slice(0, 5).map((text, idx) => (
+                    <p key={idx} className="tt-about-paragraph">
+                      {text}
+                    </p>
+                  ))}
+                </div>
+
+                {ABOUT_US_DATA.isoImage && (
+                  <aside
+                    className="tt-about-cert-card"
+                    aria-label="ISO Certificates"
+                  >
+                    <div className="tt-about-cert-badge">
+                      {ABOUT_US_DATA.isoCaption}
+                    </div>
+                    <h3>ISO Certificates</h3>
+                    <p className="tt-about-cert-sub">
+                      Smart Cities • Infrastructure Monitoring • Lighting Control
+                    </p>
+                    <div className="tt-about-img-frame">
+                      <img
+                        src={ABOUT_US_DATA.isoImage}
+                        alt="TOP.TECH ISO Certificates"
+                        className="tt-about-img"
+                      />
+                    </div>
+                  </aside>
+                )}
+              </div>
+
+              <div className="tt-about-csc-grid">
+                <div className="tt-about-csc-copy">
+                  {ABOUT_US_DATA.paragraphs.slice(5).map((text, idx) => (
+                    <p key={idx} className="tt-about-paragraph">
+                      {text}
+                    </p>
+                  ))}
+                  {ABOUT_US_DATA.cscTitle && (
+                    <div className="tt-about-csc-info">
+                      <h3>{ABOUT_US_DATA.cscTitle}</h3>
+                      <p>{ABOUT_US_DATA.cscCaption}</p>
+                    </div>
+                  )}
+                </div>
+
+                {ABOUT_US_DATA.cscImage && (
+                  <aside className="tt-about-cert-card" aria-label="CSC License">
+                    <div className="tt-about-cert-badge">OFFICIAL LICENSE</div>
+                    <h3>{ABOUT_US_DATA.cscTitle}</h3>
+                    <p className="tt-about-cert-sub">
+                      {ABOUT_US_DATA.cscCaption}
+                    </p>
+                    <div className="tt-about-img-frame">
+                      <img
+                        src={ABOUT_US_DATA.cscImage}
+                        alt="TOP.TECH CSC License"
+                        className="tt-about-img"
+                      />
+                    </div>
+                  </aside>
+                )}
+              </div>
+
+              <div className="tt-about-mvv">
+                {ABOUT_US_DATA.pillars.map((pillar) => (
+                  <div key={pillar.title} className="tt-about-mvv-box">
+                    <h3>{pillar.title}</h3>
+                    {pillar.items ? (
+                      <div className="tt-about-values-list">
+                        {pillar.items.map((val) => (
+                          <span key={val} className="tt-about-value-chip">
+                            {val}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p>{pillar.description}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="tt-about-experts">
+                <h3 className="tt-about-experts-title">
+                  {ABOUT_US_DATA.expertsTitle}
+                </h3>
+
+                <div className="tt-about-metrics">
+                  {ABOUT_US_DATA.metrics.map((metric) => (
+                    <div key={metric.label} className="tt-about-metric-card">
+                      <strong>{metric.value}</strong>
+                      <span>{metric.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Contact / Consultation CTA Section */}
+          <section id="contact" className="tt-section">
+            <div className="tt-container tt-contact-box">
+              <div className="tt-contact-info">
+                <span className="tt-eyebrow">START A CONVERSATION</span>
+                <h2>Let&rsquo;s Build Your Next IOT Milestone</h2>
+                <p>
+                 As an IoT-focused enterprise across Saudi Arabia, we deliver connected
+  sensors, smart telemetry, automated control units, and real-time monitoring
+  solutions. Send us a quick inquiry and our engineering team will respond
+  promptly.
+                </p>
+                <div className="tt-contact-meta">
+                  <div>
+                    <strong>Location:</strong> {BRAND.city}
+                  </div>
+                  <div>
+                    <strong>Website:</strong> {BRAND.websiteUrl}
+                  </div>
+                  <div>
+                    <strong>Email:</strong> {BRAND.email}
+                  </div>
+                   <div>
+                    <strong>Mobile:</strong> {BRAND.tel}
+                  </div>
+                   <div>
+                    <strong>Fax:</strong> {BRAND.fax}
+                  </div>
+                </div>
+              </div>
+
+              <form className="tt-form" onSubmit={handleSubmit}>
+                {submitted ? (
+                  <div className="tt-success">
+                    <h3>Inquiry Received</h3>
+                    <p>
+                      Thank you, <strong>{formData.name || 'Partner'}</strong>.
+                      Our team at {BRAND.domain} has logged your request
+                      regarding <strong>{formData.service}</strong>.
+                    </p>
+                    <button
+                      type="button"
+                      className="tt-btn tt-btn-primary"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormData({
+                          name: '',
+                          company: '',
+                          email: '',
+                          service: 'Managed IT & Infrastructure',
+                          message: '',
+                        });
+                      }}
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="tt-field">
+                      <label htmlFor="tt-name">Full Name</label>
+                      <input
+                        id="tt-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder="Your name"
+                        value={formData.name}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="tt-field-row">
+                      <div className="tt-field">
+                        <label htmlFor="tt-company">Company</label>
+                        <input
+                          id="tt-company"
+                          name="company"
+                          type="text"
+                          placeholder="Organization name"
+                          value={formData.company}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className="tt-field">
+                        <label htmlFor="tt-email">Work Email</label>
+                        <input
+                          id="tt-email"
+                          name="email"
+                          type="email"
+                          required
+                          placeholder="name@company.sa"
+                          value={formData.email}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="tt-field">
+                      <label htmlFor="tt-service">Service Needed</label>
+                      <select
+                        id="tt-service"
+                        name="service"
+                        value={formData.service}
+                        onChange={handleChange}
+                      >
+                        <option>Smart city </option>
+                        <option>Smart Infrastructure</option>
+                        <option>Smart Monitoring </option>
+                        <option>Smart street Lightning </option>
+                      </select>
+                    </div>
+
+                    <div className="tt-field">
+                      <label htmlFor="tt-message">Project Details</label>
+                      <textarea
+                        id="tt-message"
+                        name="message"
+                        rows="3"
+                        placeholder="Tell us about your timeline and requirements..."
+                        value={formData.message}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="tt-btn tt-btn-primary tt-btn-full"
+                    >
+                      Request Consultation
+                    </button>
+                  </>
+                )}
+              </form>
+            </div>
+          </section>
+        </main>
+      )}
+
+      {/* Footer */}
+     <footer className="tt-footer">
+  <div className="tt-container tt-footer-inner">
+    <div className="tt-brand-lockup">
+  {BRAND.logo && (
+    <img
+      src={BRAND.logo}
+      alt={`${BRAND.name} logo`}
+      className="tt-brand-logo"
+    />
+  )}
+  <span className="tt-brand-stack">
+    <strong className="tt-brand-title">{BRAND.name}</strong>
+    <span className="tt-brand-sub">smart systems</span>
+  </span>
+</div>
+    <div className="tt-footer-copy">
+      © Copyrights {new Date().getFullYear()} <strong>{BRAND.name}. </strong>All Rights Reserved
+    </div>
+    <div className="tt-footer-links">
+      <a
+        href="#services"
+        onClick={(e) => {
+          e.preventDefault();
+          handleBackHome('#services');
+        }}
+      >
+        Services
+      </a>
+      <a
+        href="#why-us"
+        onClick={(e) => {
+          e.preventDefault();
+          handleBackHome('#why-us');
+        }}
+      >
+        About Us
+      </a>
+      <a
+        href="#contact"
+        onClick={(e) => {
+          e.preventDefault();
+          handleBackHome('#contact');
+        }}
+      >
+        Contact
+      </a>
+    </div>
+  </div>
+</footer>
+    </div>
+  );
+}

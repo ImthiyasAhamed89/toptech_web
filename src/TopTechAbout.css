@@ -1,0 +1,223 @@
+.about__container {
+  --gap: 2rem;
+  --primary: #ebedef;
+  --accent: #0284c7;
+  --subtle-bg: #f1f5f9;
+  --border: #cbd5e1;
+  --text: #e5ecf6;
+  --muted: #475569;
+
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.about__header {
+  margin-bottom: 1.5rem;
+}
+
+.about__header-title h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  color: var(--primary);
+}
+
+.about__header-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+/* Tabs */
+.about__header-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.nav-tab {
+  background: #e2e8f0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  transition: background 0.15s ease;
+}
+
+.nav-tab:hover {
+  background: #f8fafc;
+}
+
+.nav-tab-active {
+  background: #ffffff;
+  color: var(--accent);
+  border-bottom: 2px solid #ffffff;
+  margin-bottom: -1px;
+}
+
+/* Sections & Grids */
+.about__section {
+  margin-bottom: 2.5rem;
+}
+
+.about__section.has-subtle-background-color {
+  background: var(--subtle-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.75rem 2rem;
+}
+
+.about__section.has-2-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+
+.about__section.has-2-columns.is-wider-left {
+  grid-template-columns: 2fr 1fr;
+}
+
+.about__section.has-3-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+
+.is-section-header {
+  grid-column: 1 / -1;
+  margin: 0 0 0.25rem;
+}
+
+.about__section h2 {
+  font-size: 1.65rem;
+  margin: 0 0 0.75rem;
+  color: var(--primary);
+}
+
+.about__section h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.6rem;
+  color: var(--primary);
+}
+
+.about__section h4 {
+  font-size: 1.15rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.is-subheading {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.about__section a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.about__section a:hover {
+  text-decoration: underline;
+}
+
+/* Images & Badge */
+.about__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+
+.toptech-badge {
+  background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+}
+
+.toptech-badge__title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.toptech-badge__domain {
+  font-size: 1.05rem;
+  color: #bae6fd;
+  font-weight: 600;
+}
+
+.toptech-badge__loc {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* CTA Button */
+.aligncenter {
+  text-align: center;
+}
+
+.button.button-primary.button-hero {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.85rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.button.button-primary.button-hero:hover {
+  background: #0369a1;
+  text-decoration: none;
+}
+
+/* Dividers & Footer */
+hr.is-large {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+hr.is-invisible.is-large {
+  border: none;
+  margin: 2rem 0;
+}
+
+.return-to-dashboard {
+  font-size: 0.95rem;
+}
+
+.return-to-dashboard a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about__section.has-2-columns,
+  .about__section.has-2-columns.is-wider-left,
+  .about__section.has-3-columns {
+    grid-template-columns: 1fr;
+  }
+}
