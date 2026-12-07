@@ -5,7 +5,7 @@ import {
   STATS_DATA,
   SERVICES_DATA,
   ABOUT_US_DATA,
-} from './topTechData';
+} from './TopTechData';
 import SmartSolutionDropdown from './smartSolutionDropdown';
 import SmartSolutionPage from './smartSolutionPage';
 import LedScreenDropdown from './ledScreenDropdown';

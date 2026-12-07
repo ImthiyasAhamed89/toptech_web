@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { SMART_SOLUTION_PAGES } from './topTechData';
+import { SMART_SOLUTION_PAGES } from './TopTechData';
 import './smartSolution.css';
 
 export default function SmartSolutionDropdown({

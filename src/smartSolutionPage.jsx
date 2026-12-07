@@ -4,7 +4,7 @@ import {
   SMART_SOLUTION_PAGES,
   SMART_INFRASTRUCTURE_DETAIL,
   SMART_SOLUTION_FULL_PAGES,
-} from './topTechData';
+} from './TopTechData';
 import './smartSolution.css';
 
 export default function SmartSolutionPage({

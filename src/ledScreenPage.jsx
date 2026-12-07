@@ -1,5 +1,5 @@
 import React from 'react';
-import { BRAND, LED_SCREEN_PAGES } from './topTechData';
+import { BRAND, LED_SCREEN_PAGES } from './TopTechData';
 import './smartSolution.css';
 
 export default function LedScreenPage({ slug, onSelectPage, onBackHome }) {
