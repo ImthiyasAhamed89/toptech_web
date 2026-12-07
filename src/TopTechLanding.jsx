@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   BRAND,
   SLIDESHOW_DATA,
-  STATS_DATA,
   SERVICES_DATA,
   ABOUT_US_DATA,
 } from './TopTechData';
@@ -18,12 +17,13 @@ export default function TopTechLanding() {
   const [isPaused, setIsPaused] = useState(false);
   const [activeSolutionSlug, setActiveSolutionSlug] = useState(null);
   const [activeLedSlug, setActiveLedSlug] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     email: '',
-    service: 'Managed IT & Infrastructure',
+    service: 'Smart City',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -39,19 +39,32 @@ export default function TopTechLanding() {
     return () => clearInterval(timer);
   }, [isPaused, activeSolutionSlug, activeLedSlug]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 960) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const handleSelectSolution = (slug) => {
     setActiveLedSlug(null);
     setActiveSolutionSlug(slug);
+    setMobileMenuOpen(false);
   };
 
   const handleSelectLed = (slug) => {
     setActiveSolutionSlug(null);
     setActiveLedSlug(slug);
+    setMobileMenuOpen(false);
   };
 
   const handleBackHome = (hash = '#top') => {
     setActiveSolutionSlug(null);
     setActiveLedSlug(null);
+    setMobileMenuOpen(false);
     requestAnimationFrame(() => {
       const target = document.querySelector(hash);
       if (target) {
@@ -90,6 +103,7 @@ export default function TopTechLanding() {
   };
 
   const currentSlide = SLIDESHOW_DATA[activeSlide];
+  const logoSrc = BRAND.logo || topTechLogo;
 
   return (
     <div className="tt-page">
@@ -104,9 +118,9 @@ export default function TopTechLanding() {
               handleBackHome('#top');
             }}
           >
-            {BRAND.logo ? (
+            {logoSrc ? (
               <img
-                src={BRAND.logo}
+                src={logoSrc}
                 alt={`${BRAND.name} logo`}
                 className="tt-brand-logo"
               />
@@ -120,7 +134,10 @@ export default function TopTechLanding() {
             </span>
           </a>
 
-          <nav className="tt-nav-links" aria-label="Main navigation">
+          <nav
+            className={`tt-nav-links${mobileMenuOpen ? ' is-open' : ''}`}
+            aria-label="Main navigation"
+          >
             <a
               href="#top"
               onClick={(e) => {
@@ -142,10 +159,12 @@ export default function TopTechLanding() {
             <SmartSolutionDropdown
               activeSlug={activeSolutionSlug}
               onSelectPage={handleSelectSolution}
+              onBackHome={handleBackHome}
             />
             <LedScreenDropdown
               activeSlug={activeLedSlug}
               onSelectPage={handleSelectLed}
+              onBackHome={handleBackHome}
             />
             <a
               href="#why-us"
@@ -158,16 +177,28 @@ export default function TopTechLanding() {
             </a>
           </nav>
 
-          <a
-            href="#contact"
-            className="tt-btn tt-btn-sm tt-btn-primary"
-            onClick={(e) => {
-              e.preventDefault();
-              handleBackHome('#contact');
-            }}
-          >
-            Contact Us
-          </a>
+          <div className="tt-nav-actions">
+            <a
+              href="#contact"
+              className="tt-btn tt-btn-sm tt-btn-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#contact');
+              }}
+            >
+              Contact Us
+            </a>
+
+            <button
+              type="button"
+              className="tt-mobile-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? '✕' : '☰'}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -186,7 +217,7 @@ export default function TopTechLanding() {
         />
       ) : (
         <main className="tt-main-content">
-          {/* Auto-Sliding Modern Showcase (Plain Background + Image Inside Card) */}
+          {/* Auto-Sliding Modern Showcase */}
           <section
             id="top"
             className="tt-hero-slider"
@@ -296,36 +327,6 @@ export default function TopTechLanding() {
               ))}
             </div>
           </section>
-
-          {/* Mission, Vision & Values Strip */}
-          {/* <section className="tt-stats tt-mvv-section">
-            <div className="tt-container tt-stats-grid tt-mvv-grid">
-              {STATS_DATA.map((stat) => {
-                const key = stat.value.toLowerCase();
-
-                return (
-                  <div
-                    key={stat.value}
-                    className={`tt-stat-item tt-mvv-card tt-mvv-${key}`}
-                  >
-                    <strong className="tt-mvv-title">{stat.value}</strong>
-
-                    {Array.isArray(stat.items) ? (
-                      <div className="tt-mvv-tags">
-                        {stat.items.map((item) => (
-                          <span key={item} className="tt-mvv-tag">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="tt-mvv-desc">{stat.label}</p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section> */}
 
           {/* Services Section */}
           <section id="services" className="tt-section">
@@ -492,10 +493,10 @@ export default function TopTechLanding() {
                 <span className="tt-eyebrow">START A CONVERSATION</span>
                 <h2>Let&rsquo;s Build Your Next IOT Milestone</h2>
                 <p>
-                 As an IoT-focused enterprise across Saudi Arabia, we deliver connected
-  sensors, smart telemetry, automated control units, and real-time monitoring
-  solutions. Send us a quick inquiry and our engineering team will respond
-  promptly.
+                  As an IoT-focused enterprise across Saudi Arabia, we deliver connected
+                  sensors, smart telemetry, automated control units, and real-time monitoring
+                  solutions. Send us a quick inquiry and our engineering team will respond
+                  promptly.
                 </p>
                 <div className="tt-contact-meta">
                   <div>
@@ -507,10 +508,10 @@ export default function TopTechLanding() {
                   <div>
                     <strong>Email:</strong> {BRAND.email}
                   </div>
-                   <div>
+                  <div>
                     <strong>Mobile:</strong> {BRAND.tel}
                   </div>
-                   <div>
+                  <div>
                     <strong>Fax:</strong> {BRAND.fax}
                   </div>
                 </div>
@@ -534,7 +535,7 @@ export default function TopTechLanding() {
                           name: '',
                           company: '',
                           email: '',
-                          service: 'Managed IT & Infrastructure',
+                          service: 'Smart City',
                           message: '',
                         });
                       }}
@@ -591,10 +592,10 @@ export default function TopTechLanding() {
                         value={formData.service}
                         onChange={handleChange}
                       >
-                        <option>Smart city </option>
-                        <option>Smart Infrastructure</option>
-                        <option>Smart Monitoring </option>
-                        <option>Smart street Lightning </option>
+                        <option value="Smart City">Smart City</option>
+                        <option value="Smart Infrastructure">Smart Infrastructure</option>
+                        <option value="Smart Monitoring">Smart Monitoring</option>
+                        <option value="Smart Street Lighting">Smart Street Lighting</option>
                       </select>
                     </div>
 
@@ -625,55 +626,55 @@ export default function TopTechLanding() {
       )}
 
       {/* Footer */}
-     <footer className="tt-footer">
-  <div className="tt-container tt-footer-inner">
-    <div className="tt-brand-lockup">
-  {BRAND.logo && (
-    <img
-      src={BRAND.logo}
-      alt={`${BRAND.name} logo`}
-      className="tt-brand-logo"
-    />
-  )}
-  <span className="tt-brand-stack">
-    <strong className="tt-brand-title">{BRAND.name}</strong>
-    <span className="tt-brand-sub">smart systems</span>
-  </span>
-</div>
-    <div className="tt-footer-copy">
-      © Copyrights {new Date().getFullYear()} <strong>{BRAND.name}. </strong>All Rights Reserved
-    </div>
-    <div className="tt-footer-links">
-      <a
-        href="#services"
-        onClick={(e) => {
-          e.preventDefault();
-          handleBackHome('#services');
-        }}
-      >
-        Services
-      </a>
-      <a
-        href="#why-us"
-        onClick={(e) => {
-          e.preventDefault();
-          handleBackHome('#why-us');
-        }}
-      >
-        About Us
-      </a>
-      <a
-        href="#contact"
-        onClick={(e) => {
-          e.preventDefault();
-          handleBackHome('#contact');
-        }}
-      >
-        Contact
-      </a>
-    </div>
-  </div>
-</footer>
+      <footer className="tt-footer">
+        <div className="tt-container tt-footer-inner">
+          <div className="tt-brand-lockup">
+            {logoSrc && (
+              <img
+                src={logoSrc}
+                alt={`${BRAND.name} logo`}
+                className="tt-brand-logo"
+              />
+            )}
+            <span className="tt-brand-stack">
+              <strong className="tt-brand-title">{BRAND.name}</strong>
+              <span className="tt-brand-sub">smart systems</span>
+            </span>
+          </div>
+          <div className="tt-footer-copy">
+            © Copyrights {new Date().getFullYear()} <strong>{BRAND.name}. </strong>All Rights Reserved
+          </div>
+          <div className="tt-footer-links">
+            <a
+              href="#services"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#services');
+              }}
+            >
+              Services
+            </a>
+            <a
+              href="#why-us"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#why-us');
+              }}
+            >
+              About Us
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleBackHome('#contact');
+              }}
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
