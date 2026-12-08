@@ -482,13 +482,16 @@ body {
   border-bottom: 1px solid #e2e8f0;
 }
 
+/* Centered Heading Only, Left-Aligned Subtitle Paragraph */
 .tt-section-head {
-  max-width: 680px;
-  margin-bottom: 2.5rem;
+  max-width: 720px;
+  margin: 0 auto 2.75rem;
+  text-align: left;
 }
 
-.tt-eyebrow {
-  display: inline-block;
+.tt-section-head .tt-eyebrow {
+  display: block;
+  text-align: center;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -501,12 +504,15 @@ body {
   margin: 0 0 0.65rem;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.15;
+  text-align: center;
   color: #0f172a;
 }
 
 .tt-section-head p {
   margin: 0;
+  text-align: left;
   color: #475569;
+  max-width: 100%;
 }
 
 /* Services Grid */
@@ -575,15 +581,27 @@ body {
   75% { transform: translateX(5px); }
 }
 
-/* About Us Section */
+/* About Us: Heading Centered Only, Paragraphs Left-Aligned */
 .tt-about-header {
-  margin-bottom: 2.25rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
 }
 
 .tt-about-header h2 {
-  margin: 0.35rem 0 0;
+  margin: 0.35rem auto 0;
   font-size: clamp(1.75rem, 3vw, 2.4rem);
   color: #0f172a;
+}
+
+.tt-about-story,
+.tt-about-csc-copy {
+  text-align: left;
+}
+
+.tt-about-paragraph {
+  margin: 0 0 1.05rem;
+  text-align: left;
+  color: #334155;
 }
 
 .tt-about-feature-grid,
@@ -664,77 +682,107 @@ body {
   color: #475569;
 }
 
+/* Mission, Vision & Values (Matches Screenshot) */
 .tt-about-mvv {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  gap: 1.75rem;
+  margin-bottom: 3rem;
+  align-items: stretch;
 }
 
 .tt-about-mvv-box {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 1.5rem;
+  background: #061b33;
+  border: 1px solid rgba(15, 48, 86, 0.9);
+  border-radius: 18px;
+  padding: 2rem 1.85rem;
+  min-height: 250px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  box-shadow: 0 14px 30px rgba(6, 27, 51, 0.16);
 }
 
 .tt-about-mvv-box h3 {
-  margin: 0 0 0.6rem;
-  font-size: 1.1rem;
-  color: #0f172a;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
 .tt-about-mvv-box p {
   margin: 0;
-  font-size: 0.92rem;
-  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e2e8f0;
 }
 
 .tt-about-values-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.65rem 0.75rem;
+  margin-top: 0.15rem;
 }
 
 .tt-about-value-chip {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #0f172a;
-  background: #f1f5f9;
-  padding: 0.3rem 0.7rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #f8fafc;
+  background: rgba(15, 43, 76, 0.95);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  padding: 0.45rem 0.95rem;
   border-radius: 999px;
 }
 
+/* Experts Heading + Metric Cards (Matches Screenshot) */
+.tt-about-experts {
+  margin-top: 0.5rem;
+}
+
 .tt-about-experts-title {
-  margin: 0 0 1.25rem;
-  font-size: 1.25rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
   color: #0f172a;
 }
 
 .tt-about-metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .tt-about-metric-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 1.35rem;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  padding: 1.6rem 1.25rem;
   text-align: center;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
 }
 
 .tt-about-metric-card strong {
   display: block;
   font-size: 1.65rem;
   font-weight: 800;
+  line-height: 1.2;
   color: #0284c7;
+  margin-bottom: 0.35rem;
 }
 
 .tt-about-metric-card span {
-  font-size: 0.88rem;
-  color: #475569;
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #64748b;
 }
 
 /* Contact Section */
