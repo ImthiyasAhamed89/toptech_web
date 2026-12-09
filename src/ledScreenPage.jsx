@@ -1,6 +1,6 @@
 import React from 'react';
 import { LED_SCREEN_PAGES } from './TopTechData';
-import './LedScreen.css';
+import './ledScreen.css';
 
 export default function LedScreenPage({ slug, onSelectPage, onBackHome }) {
   const pages = Array.isArray(LED_SCREEN_PAGES) ? LED_SCREEN_PAGES : [];
