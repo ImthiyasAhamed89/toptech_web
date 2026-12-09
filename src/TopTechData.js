@@ -51,7 +51,7 @@ import dmsLedRef4 from './assets/dms-ref.jpg';
 import dmsLedRef5 from './assets/dms-ref2.jpg';
 import dmsLedRef6 from './assets/dms-ref3.png';
 
-import sportsLedHero from './assets/led-sports-hero.jpg';
+import sportsLedHero from './assets/led-sports-hero.JPG';
 import sportsLedRef1 from './assets/led-sports-ref1.jpg';
 import sportsLedRef2 from './assets/led-sports-ref2.webp';
 import sportsLedRef3 from './assets/led-sports-ref3.jpg';
