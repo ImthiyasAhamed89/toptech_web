@@ -4,6 +4,8 @@ import {
   SLIDESHOW_DATA,
   SERVICES_DATA,
   ABOUT_US_DATA,
+  CLIENTS_DATA,
+  PARTNERS_DATA,
 } from './TopTechData';
 import SmartSolutionDropdown from './smartSolutionDropdown';
 import SmartSolutionPage from './smartSolutionPage';
@@ -485,7 +487,79 @@ export default function TopTechLanding() {
               </div>
             </div>
           </section>
+       {/* Our Valuable Clients Section */}
+          <section
+            id="valuable-clients"
+            className="tt-section tt-marquee-section"
+            aria-label="Our Valuable Clients"
+          >
+            <div className="tt-container">
+              <div className="tt-section-head">
+                <span className="tt-eyebrow">TRUSTED ACROSS KSA</span>
+                <h2>Our Valuable Clients</h2>
+                <p>
+                  Organizations and enterprises across Saudi Arabia relying on
+                  TOP.TECH for smart systems and connected infrastructure.
+                </p>
+              </div>
 
+              <div className="tt-marquee-viewport">
+                <div className="tt-marquee-track tt-marquee-track--forward">
+                  {[...CLIENTS_DATA, ...CLIENTS_DATA].map((item, idx) => (
+                    <div
+                      key={`${item.id}-${idx}`}
+                      className="tt-marquee-item"
+                      title={item.name}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="tt-marquee-logo"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Our Partners Section */}
+          <section
+            id="our-partners"
+            className="tt-section tt-section-alt tt-marquee-section"
+            aria-label="Our Partners"
+          >
+            <div className="tt-container">
+              <div className="tt-section-head">
+                <span className="tt-eyebrow">STRATEGIC ECOSYSTEM</span>
+                <h2>Our Partners</h2>
+                <p>
+                  Global technology and engineering partners collaborating with
+                  TOP.TECH to deliver turnkey smart solutions.
+                </p>
+              </div>
+
+              <div className="tt-marquee-viewport">
+                <div className="tt-marquee-track tt-marquee-track--reverse">
+                  {[...PARTNERS_DATA, ...PARTNERS_DATA].map((item, idx) => (
+                    <div
+                      key={`${item.id}-${idx}`}
+                      className="tt-marquee-item"
+                      title={item.name}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="tt-marquee-logo"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
           {/* Contact / Consultation CTA Section */}
           <section id="contact" className="tt-section">
             <div className="tt-container tt-contact-box">

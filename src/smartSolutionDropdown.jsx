@@ -132,7 +132,7 @@ export default function SmartSolutionDropdown({
                     role="menu"
                     aria-label={`${item.title} sub-options`}
                   >
-                    <button
+                    {/* <button
                       type="button"
                       role="menuitem"
                       className={`tt-dd-item${
@@ -144,7 +144,7 @@ export default function SmartSolutionDropdown({
                         <strong>All {item.title}</strong>
                       </div>
                       <small>Overview & connected urban operations</small>
-                    </button>
+                    </button> */}
 
                     {item.children.map((child) => (
                       <button

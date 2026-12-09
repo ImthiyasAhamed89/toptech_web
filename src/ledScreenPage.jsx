@@ -1,32 +1,35 @@
 import React from 'react';
-import { BRAND, LED_SCREEN_PAGES } from './TopTechData';
-import './smartSolution.css';
+import { LED_SCREEN_PAGES } from './TopTechData';
+import './LedScreen.css';
 
 export default function LedScreenPage({ slug, onSelectPage, onBackHome }) {
-  const page =
-    LED_SCREEN_PAGES.find((item) => item.slug === slug) || LED_SCREEN_PAGES[0];
+  const pages = Array.isArray(LED_SCREEN_PAGES) ? LED_SCREEN_PAGES : [];
+  const activePage = pages.find((p) => p.slug === slug) || pages[0];
+
+  if (!activePage) return null;
 
   return (
-    <main className="tt-subpage">
+    <main className="tt-led-page">
       <div className="tt-container">
-        <div className="tt-subpage-top">
+        {/* Top Bar + 4 Option Switcher Tabs */}
+        <div className="tt-led-topbar">
           <button
             type="button"
             className="tt-btn tt-btn-ghost tt-btn-sm"
-            onClick={() => onBackHome('#top')}
+            onClick={() => onBackHome?.('#top')}
           >
             ← Back to Home
           </button>
 
-          <div className="tt-subpage-tabs">
-            {LED_SCREEN_PAGES.map((item) => (
+          <div className="tt-led-tabs">
+            {pages.map((item) => (
               <button
                 key={item.slug}
                 type="button"
-                className={`tt-subpage-tab${
-                  item.slug === page.slug ? ' is-active' : ''
+                className={`tt-led-tab${
+                  item.slug === activePage.slug ? ' is-active' : ''
                 }`}
-                onClick={() => onSelectPage(item.slug)}
+                onClick={() => onSelectPage?.(item.slug)}
               >
                 {item.title}
               </button>
@@ -34,36 +37,79 @@ export default function LedScreenPage({ slug, onSelectPage, onBackHome }) {
           </div>
         </div>
 
-        <article className="tt-subpage-card">
-          <span className="tt-eyebrow">{page.tag}</span>
-          <h1>{page.title}</h1>
-          <p className="tt-subpage-lead">{page.summary}</p>
-          <p className="tt-subpage-body">
-            Delivered by {BRAND.name} in {BRAND.city} with complete hardware
-            integration, deployment, and ongoing technical support.
-          </p>
+        {/* Main Showcase Card */}
+        <article className="tt-led-card">
+          {/* Header + Hero Split */}
+            <div className="tt-led-hero-grid">
+              <div className="tt-led-hero-copy">
+                <span className="tt-eyebrow">{activePage.tag}</span>
+                <h1>{activePage.title}</h1>
+                {activePage.subtitle && (
+                  <p className="tt-led-subtitle">{activePage.subtitle}</p>
+                )}
+                {activePage.summary && (
+                  <p className="tt-led-summary">{activePage.summary}</p>
+                )}
 
-          <h3>Key Highlights</h3>
-          <ul className="tt-subpage-list">
-            {page.highlights.map((point) => (
-              <li key={point}>✓ {point}</li>
-            ))}
-          </ul>
+              {/* 4 Key Highlights */}
+              <ul className="tt-led-highlights">
+                {activePage.highlights.map((item) => (
+                  <li key={item}>✓ {item}</li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="tt-subpage-cta">
+            {/* Primary Hero Image */}
+            {activePage.heroImage && (
+              <div className="tt-led-hero-media">
+                <img
+                  src={activePage.heroImage}
+                  alt={activePage.title}
+                  className="tt-led-hero-img"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Reference Installations Gallery */}
+          {Array.isArray(activePage.referenceImages) &&
+            activePage.referenceImages.length > 0 && (
+              <section className="tt-led-ref-section">
+                <h2 className="tt-led-sec-title">REFERENCE INSTALLATIONS</h2>
+                <div className="tt-led-ref-grid">
+                  {activePage.referenceImages.map((ref, idx) => (
+                    <figure key={idx} className="tt-led-ref-card">
+                      <img src={ref.src} alt={ref.caption || activePage.title} />
+                      {ref.caption && <figcaption>{ref.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+
+          {/* Compact Technical Specs Grid */}
+          {Array.isArray(activePage.specs) && activePage.specs.length > 0 && (
+            <section className="tt-led-specs-section">
+              <h2 className="tt-led-sec-title">KEY SPECIFICATIONS</h2>
+              <div className="tt-led-specs-grid">
+                {activePage.specs.map((spec) => (
+                  <div key={spec.label} className="tt-led-spec-box">
+                    <span>{spec.label}</span>
+                    <strong>{spec.value}</strong>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* CTA */}
+          <div className="tt-led-cta">
             <button
               type="button"
               className="tt-btn tt-btn-primary"
-              onClick={() => onBackHome('#contact')}
+              onClick={() => onBackHome?.('#contact')}
             >
-              Request Consultation
-            </button>
-            <button
-              type="button"
-              className="tt-btn tt-btn-ghost"
-              onClick={() => onBackHome('#top')}
-            >
-              Return to Overview
+              Request LED Screen Quote
             </button>
           </div>
         </article>

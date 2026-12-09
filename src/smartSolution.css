@@ -33,11 +33,14 @@
   font-size: 0.8rem;
 }
 
+/* Keep Dropdown Inside Screen on Right Edge */
 .tt-dd-menu {
   position: absolute;
   top: calc(100% + 14px);
   left: 0;
+  right: auto;
   min-width: 290px;
+  max-width: min(360px, calc(100vw - 2rem));
   padding: 0.5rem;
   border-radius: 14px;
   background: #0a192f;
@@ -49,22 +52,29 @@
   z-index: 1200;
 }
 
-.tt-dd-row {
-  position: relative;
-}
-
 .tt-dd-item {
   width: 100%;
-  text-align: left;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
   padding: 0.65rem 0.8rem;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.2rem;
+  white-space: normal;
+  word-break: break-word;
+  cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.tt-dd-item strong,
+.tt-dd-item small {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .tt-dd-item:hover,
@@ -74,6 +84,7 @@
 }
 
 .tt-dd-item-top {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,6 +93,7 @@
 
 .tt-dd-item strong {
   font-size: 0.92rem;
+  font-weight: 600;
   color: #ffffff;
   -webkit-text-fill-color: #ffffff;
 }
@@ -91,6 +103,7 @@
   line-height: 1;
   color: #7dd3fc;
   -webkit-text-fill-color: #7dd3fc;
+  flex-shrink: 0;
 }
 
 .tt-dd-item small {
@@ -183,8 +196,8 @@
 .tt-subpage-card h1 {
   margin: 0.35rem 0 0.75rem;
   font-size: clamp(1.85rem, 3.5vw, 2.75rem);
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
 }
 
 .tt-subpage-lead {
@@ -206,8 +219,8 @@
 .tt-subpage-card h3 {
   margin: 0 0 0.75rem;
   font-size: 1.15rem;
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
 }
 
 .tt-subpage-list {
@@ -245,7 +258,7 @@
    ========================================= */
 .tt-shm-page {
   background: #ffffff;
-  color: #0f172a;
+  color: #0a192f;
   overflow: hidden;
 }
 
@@ -266,8 +279,8 @@
   margin: 0 0 1.25rem;
   font-size: clamp(2rem, 3.8vw, 2.85rem);
   font-weight: 800;
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
 }
 
 .tt-shm-hero-figure {
@@ -286,20 +299,22 @@
   display: block;
 }
 
+/* Caption below hero image */
 .tt-shm-hero-caption {
-  margin-top: 0.55rem;
-  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   text-transform: lowercase;
-  color: #64748b;
-  -webkit-text-fill-color: #64748b;
+  color: #0369a1;
+  -webkit-text-fill-color: #0369a1;
 }
 
-/* 2-Column Content + Right Image */
+/* 2-Column Content + Right Media */
 .tt-shm-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.25rem;
   align-items: center;
   margin-bottom: 3.1rem;
 }
@@ -307,8 +322,8 @@
 .tt-shm-split-text h2 {
   margin: 0.25rem 0 0.75rem;
   font-size: 1.65rem;
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
 }
 
 .tt-shm-split-text p {
@@ -326,16 +341,17 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.45rem 1.25rem;
   font-weight: 600;
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
 }
-.tt-shm-split {
+
+.tt-shm-split-media {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 2.25rem;
-  align-items: center;
-  margin-bottom: 3.1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  width: 100%;
 }
+
 .tt-shm-side-img {
   width: 100%;
   height: auto;
@@ -345,6 +361,19 @@
   border: 1px solid #cbd5e1;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
   display: block;
+}
+
+/* Stacked Top-to-Bottom for Dual Intro Images */
+.tt-shm-split-media--dual {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.tt-shm-split-media--dual .tt-shm-side-img {
+  width: 100%;
+  height: 275px;
+  max-height: 275px;
+  object-fit: cover;
 }
 
 /* Benefits Section */
@@ -357,8 +386,8 @@
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 0.03em;
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
   margin: 0 0 1.5rem;
 }
 
@@ -381,8 +410,8 @@
   margin: 0 0 0.75rem;
   font-size: 1.1rem;
   font-weight: 800;
-  color: #ffffff;
-  -webkit-text-fill-color: #ffffff;
+  color: #7dd3fc;
+  -webkit-text-fill-color: #7dd3fc;
 }
 
 .tt-shm-benefit-card ul {
@@ -396,7 +425,7 @@
   -webkit-text-fill-color: #f8fafc;
 }
 
-/* 6 Application Boxes (Image Top + Label Below) */
+/* 6 Application Boxes (Full Image Top + Colored Heading Below) */
 .tt-shm-apps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -404,34 +433,57 @@
 }
 
 .tt-shm-app-card {
-  background: #f8fafc;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   border: 1px solid #cbd5e1;
   border-radius: 14px;
   overflow: hidden;
   text-align: center;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .tt-shm-app-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+  border-color: #38bdf8;
+  box-shadow: 0 14px 28px rgba(2, 132, 199, 0.14);
+}
+
+.tt-shm-app-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  padding: 0;
+  background: #071426;
+  overflow: hidden;
 }
 
 .tt-shm-app-img-wrap img {
   width: 100%;
-  height: 185px;
+  height: 100%;
   object-fit: cover;
+  object-position: center 25%;
+  border-radius: 0;
   display: block;
 }
 
+/* Heading below image */
 .tt-shm-app-label {
-  margin: 0;
-  padding: 0.85rem 0.75rem;
-  font-size: 0.95rem;
+  margin: auto 0;
+  padding: 0.9rem 0.85rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  color: #0f172a;
-  -webkit-text-fill-color: #0f172a;
+  letter-spacing: 0.01em;
+  color: #0a192f;
+  -webkit-text-fill-color: #0a192f;
+  border-top: 2px solid rgba(2, 132, 199, 0.24);
+  transition: color 0.2s ease;
+}
+
+.tt-shm-app-card:hover .tt-shm-app-label {
+  color: #0284c7;
+  -webkit-text-fill-color: #0284c7;
 }
 
 /* Smart City Monitoring Center Image + Sensors Text */
