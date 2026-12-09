@@ -16,7 +16,7 @@ import lightingMapImg from './assets/lighting-map.png';
 import lightingDashboardImg from './assets/lighting-dash.png';
 import lightingTimeImg from './assets/lighting-time.jpg';
 import smartLightImg from './assets/smart-light-intro.jpg';
-import sportsLedHero from './assets/led-sports-hero.jpg';
+import sportsLedHero from './assets/led-sports-hero.JPG';
 import sportsLedRef1 from './assets/led-sports-ref1.jpg';
 import sportsLedRef2 from './assets/led-sports-ref2.webp';
 import sportsLedRef3 from './assets/led-sports-ref3.jpg';
