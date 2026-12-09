@@ -1,9 +1,38 @@
 import infraSlideImg from './assets/infra_page_main.jpg';
+import infraHeroImg from './assets/infra-hero.jpg';
 import monitoringSlideImg from './assets/smartmonitoring1001.jpg';
-import lightingSlideImg from './assets/smartlight1001.jpg';
+import smartPolesImg from './assets/smart-poles-intro.png';
 import citySlideImg from './assets/digi-infra.jpg';
+import smartPoleImg from './assets/smart-poles-1.jpg';
 import smartCityServiceImg from './assets/smart-city.jpeg';
 import smartLightServiceImg from './assets/smart-light.jpg';
+import smartMonitorImg from './assets/smart-monitor-intro.jpg';
+import smartParkingImg from './assets/smart-parking.jpg';
+import secondSecurityImg from './assets/second-security.jpg';
+import smartStadiumImg from './assets/smart-stadium-intro.webp';
+import lightingDimImg from './assets/lighting-dim.jpeg';
+import lightingControlImg from './assets/lighting-control.png';
+import lightingMapImg from './assets/lighting-map.png';
+import lightingDashboardImg from './assets/lighting-dash.png';
+import lightingTimeImg from './assets/lighting-time.jpg';
+import smartLightImg from './assets/smart-light-intro.jpg';
+import sportsLedHero from './assets/led-sports-hero.jpg';
+import sportsLedRef1 from './assets/led-sports-ref1.jpg';
+import sportsLedRef2 from './assets/led-sports-ref2.webp';
+import sportsLedRef3 from './assets/led-sports-ref3.jpg';
+import sportsLedRef4 from './assets/led-sports-ref4.jpg';
+import sportsLedRef5 from './assets/led-sports-ref5.jpg';
+import sportsLedRef6 from './assets/led-sports-ref6.jpeg';
+import smartPoleRefImg from './assets/pole-ref.jpg';
+import smartPoleRefImg1 from './assets/pole-ref1.jpg';
+import smartPoleRefImg2 from './assets/pole-ref2.png';
+
+
+
+
+
+
+
 import smartInfraServiceImg from './assets/healthmonitoring_pic.jpg';
 import stadiumServiceImg from './assets/stadium.jpg';
 
@@ -47,7 +76,7 @@ export const SMART_SOLUTION_PAGES = [
   },
   {
     slug: 'smart-security',
-    title: 'Smart Monitoring',
+    title: 'Smart Stadium',
    
   },
 ];
@@ -55,7 +84,7 @@ export const SMART_SOLUTION_PAGES = [
 // Dedicated SHM Full Page Data (Exact structure requested)
 export const SMART_INFRASTRUCTURE_DETAIL = {
   heading: 'Smart Infrastructure',
-  heroImage: infraSlideImg,
+  heroImage: infraHeroImg,
   heroCaption: 'infrastructure',
 
   introEyebrow: 'SMART INFRASTRUCTURE',
@@ -132,67 +161,67 @@ export const SMART_INFRASTRUCTURE_DETAIL = {
 
 // Full Rich Page Content for ALL Other Smart Solution Dropdown Items
 export const SMART_SOLUTION_FULL_PAGES = {
-  'smart-city': {
-    heading: 'Smart City',
-    heroImage: citySlideImg,
-    heroCaption: 'smart city ecosystem',
-    introEyebrow: 'SMART CITY PLATFORM',
-    introTitle: 'Connected Urban Operations & Command',
-    introLead:
-      'TOP.TECH delivers integrated Smart City architectures for municipalities, economic zones, and enterprise developments across Saudi Arabia.',
-    introBullets: [
-      'Centralized command dashboards with real-time IoT sensor telemetry',
-      'Cross-system automation across mobility, lighting, parking, and utilities',
-      'Scalable cloud and on-premise deployment aligned with Saudi Vision 2030',
-    ],
-    introImage: smartCityServiceImg,
-    pillarsHeading: 'KEY SMART CITY PILLARS',
-    pillars: [
-      {
-        title: 'URBAN TELEMETRY',
-        points: [
-          'Aggregates live field data from distributed municipal and commercial sensors.',
-          'Standardizes event streams for instant operational visibility.',
-          'Supports high-density deployments across districts and corridors.',
-        ],
-      },
-      {
-        title: 'COMMAND & AUTOMATION',
-        points: [
-          'Rule-based alerts detect anomalies before service bottlenecks escalate.',
-          'Coordinates field teams with clear incident logs and SLA tracking.',
-          'Reduces manual dispatch delays across city operations.',
-        ],
-      },
-      {
-        title: 'SUSTAINABILITY & SCALE',
-        points: [
-          'Tracks energy, environmental, and asset utilization metrics over time.',
-          'Integrates seamlessly with Smart Pole, Smart Parking, and Waste systems.',
-          'Built for long-term expansion across KSA smart developments.',
-        ],
-      },
-    ],
-    turnkeyParagraphs: [
-      'TOP.TECH designs, supplies, and integrates end-to-end Smart City platforms tailored to municipal and enterprise requirements in Riyadh and across the Kingdom.',
-      'From edge sensor hardware and resilient connectivity to centralized command software, our engineering team handles full lifecycle delivery.',
-    ],
-    turnkeyImage: monitoringSlideImg,
-    modulesHeading: 'CONNECTED SMART CITY MODULES',
-    modules: [
-      { title: 'Smart Parking', image: smartCityServiceImg },
-      { title: 'Smart Monitoring', image: monitoringSlideImg },
-      { title: 'Smart Pole', image: lightingSlideImg },
-      { title: 'Smart Waste Management', image: infraSlideImg },
-      { title: 'Smart Street Lighting', image: smartLightServiceImg },
-      { title: 'Smart Infrastructure', image: smartInfraServiceImg },
-    ],
-    centerHeading: 'Unified Urban Command Center',
-    centerImage: citySlideImg,
-    centerNoteLabel: 'Architecture:',
-    centerNoteText:
-      'Connects field gateways, wireless/fiber backhaul, and centralized analytics into a single operational view for real-time city decision-making.',
-  },
+  // 'smart-city': {
+  //   heading: 'Smart City',
+  //   heroImage: citySlideImg,
+  //   heroCaption: 'smart city ecosystem',
+  //   introEyebrow: 'SMART CITY PLATFORM',
+  //   introTitle: 'Connected Urban Operations & Command',
+  //   introLead:
+  //     'TOP.TECH delivers integrated Smart City architectures for municipalities, economic zones, and enterprise developments across Saudi Arabia.',
+  //   introBullets: [
+  //     'Centralized command dashboards with real-time IoT sensor telemetry',
+  //     'Cross-system automation across mobility, lighting, parking, and utilities',
+  //     'Scalable cloud and on-premise deployment aligned with Saudi Vision 2030',
+  //   ],
+  //   introImage: smartCityServiceImg,
+  //   pillarsHeading: 'KEY SMART CITY PILLARS',
+  //   pillars: [
+  //     {
+  //       title: 'URBAN TELEMETRY',
+  //       points: [
+  //         'Aggregates live field data from distributed municipal and commercial sensors.',
+  //         'Standardizes event streams for instant operational visibility.',
+  //         'Supports high-density deployments across districts and corridors.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'COMMAND & AUTOMATION',
+  //       points: [
+  //         'Rule-based alerts detect anomalies before service bottlenecks escalate.',
+  //         'Coordinates field teams with clear incident logs and SLA tracking.',
+  //         'Reduces manual dispatch delays across city operations.',
+  //       ],
+  //     },
+  //     {
+  //       title: 'SUSTAINABILITY & SCALE',
+  //       points: [
+  //         'Tracks energy, environmental, and asset utilization metrics over time.',
+  //         'Integrates seamlessly with Smart Pole, Smart Parking, and Waste systems.',
+  //         'Built for long-term expansion across KSA smart developments.',
+  //       ],
+  //     },
+  //   ],
+  //   turnkeyParagraphs: [
+  //     'TOP.TECH designs, supplies, and integrates end-to-end Smart City platforms tailored to municipal and enterprise requirements in Riyadh and across the Kingdom.',
+  //     'From edge sensor hardware and resilient connectivity to centralized command software, our engineering team handles full lifecycle delivery.',
+  //   ],
+  //   turnkeyImage: monitoringSlideImg,
+  //   modulesHeading: 'CONNECTED SMART CITY MODULES',
+  //   modules: [
+  //     { title: 'Smart Parking', image: smartCityServiceImg },
+  //     { title: 'Smart Monitoring', image: monitoringSlideImg },
+  //     { title: 'Smart Pole', image: smartPolesImg },
+  //     { title: 'Smart Waste Management', image: infraSlideImg },
+  //     { title: 'Smart Street Lighting', image: smartLightServiceImg },
+  //     { title: 'Smart Infrastructure', image: smartInfraServiceImg },
+  //   ],
+  //   centerHeading: 'Unified Urban Command Center',
+  //   centerImage: citySlideImg,
+  //   centerNoteLabel: 'Architecture:',
+  //   centerNoteText:
+  //     'Connects field gateways, wireless/fiber backhaul, and centralized analytics into a single operational view for real-time city decision-making.',
+  // },
 
   'smart-parking': {
     heading: 'Smart Parking',
@@ -256,106 +285,103 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'Supports ground/overhead bay sensing, real-time occupancy dashboards, automated threshold alerts, and multi-site reporting.',
   },
 
-  'smart-monitoring': {
-    heading: 'Smart Monitoring',
-    heroImage: monitoringSlideImg,
-    heroCaption: 'real-time smart monitoring',
-    introEyebrow: 'TELEMETRY & COMMAND',
-    introTitle: '24/7 Centralized Telemetry & Proactive Alerts',
+ 'smart-monitoring': {
+    heading: 'Smart Monitoring System',
+    heroImage: smartMonitorImg,
+    heroCaption: 'security & continuous monitoring',
+    introEyebrow: 'GOVERNANCE & RESILIENCE',
+    introTitle: 'Continuous Oversight, Segmentation & Compliance Alignment',
     introLead:
-      'Continuous real-time monitoring for distributed equipment, environmental sensors, utilities, and critical enterprise assets.',
+      'We provide complete solutions for CCTV Surveillance Systems, Addressable (IP) Cameras, Video Door Phones, Access Control Systems, and Vehicle Plate Recognition Solutions. The main success of our products is the technology based on the Internet Protocol (IP) and we will continue to meet the technology requirements in the future as well',
     introBullets: [
-      'Live status dashboards with instant threshold and fault alerts',
-      'Historical trend analysis for root-cause diagnostics',
-      'Proactive maintenance scheduling before costly downtime',
+      'Alignment with NCA ECC and data protection principles',
+      'Network segmentation between OT/IoT field devices and core systems',
+      'Continuous monitoring, audit readiness, and hardening practices',
     ],
-    introImage: smartInfraServiceImg,
-    pillarsHeading: 'CORE MONITORING CAPABILITIES',
+    introImage: smartParkingImg,
+    introImages: [smartParkingImg, secondSecurityImg],
+    pillarsHeading: 'SECURITY & OVERSIGHT PILLARS',
     pillars: [
       {
-        title: 'LIVE VISIBILITY',
+        title: 'SMART ANALYSIS',
         points: [
-          'Tracks asset health, environmental parameters, and operational states continuously.',
-          'Unifies remote sites into a single clear command interface.',
-          'Eliminates blind spots between scheduled manual inspections.',
+          'Our analytics software provides powerful and feature-rich video analysis functions',
+          'such as line crossing, zone entry, missing objects, unattended objects',
+          'tampering, object counting, and people counting',
         ],
       },
       {
-        title: 'INSTANT ALERTING',
+        title: 'PARKING SOLUTIONS',
         points: [
-          'Triggers immediate notifications when values cross safe thresholds.',
-          'Prioritizes critical faults so response teams act on what matters first.',
-          'Maintains complete audit trails of alarms and resolutions.',
+          'We implement and operate automatic license plate recognition video analytics',
+          'software designed to detect and recognize vehicle license plates.',
+          'Provides efficiency in parking, traffic control, and law enforcement.',
         ],
       },
       {
-        title: 'PREDICTIVE UPTIME',
+        title: 'CAMERAS',
         points: [
-          'Spots gradual performance drift early before full component failure.',
-          'Extends equipment lifespan and lowers emergency repair costs.',
-          'Supports high-availability operations across KSA.',
+          'With the addition of CCTV solutions to track, you will have a complete security',
+          'solution that allows you to view the inside and outside of your vehicle and compare that view to the data generated',
+          'from the GPS tracker to say with confidence that you have achieved the maximum possible security level.',
         ],
       },
     ],
     turnkeyParagraphs: [
-      'TOP.TECH engineers complete Smart Monitoring solutions combining industrial sensors, secure telemetry links, and intuitive operator dashboards.',
-      'We configure custom alert rules, role-based access, and reporting templates matched to your operational SLA.',
+      'Safety First Because we take such good care of our devices and customers, video surveillance has become essential. Cameras are placed and connected to monitors in the control room, securing the area, taking pictures, and protecting property.',
+      'Intelligent video surveillance is one of the most important means of monitoring, as it uses smart technologies such as artificial intelligence, machine learning, and others, and its devices allow you to monitor parts of the process from the central control room. Therefore, these solutions ensure that your facility is operating safely and soundly, with security cameras, high-definition monitors, and useful tools',
     ],
-    turnkeyImage: monitoringSlideImg,
-    modulesHeading: 'MONITORING USE CASES',
+    turnkeyImage: smartInfraServiceImg,
+    modulesHeading: 'PROTECTED DOMAINS',
     modules: [
-      { title: 'Infrastructure & Structural Telemetry', image: smartInfraServiceImg },
-      { title: 'Environmental & Weather Sensors', image: citySlideImg },
-      { title: 'Lighting & Power Status', image: smartLightServiceImg },
-      { title: 'Command Center Dashboards', image: monitoringSlideImg },
-      { title: 'Industrial & Facility Assets', image: infraSlideImg },
-      { title: 'Venue & Event Operations', image: stadiumServiceImg },
+      { title: 'Critical Infrastructure', image: smartInfraServiceImg },
+      { title: 'Smart City Command', image: citySlideImg },
+      { title: '24/7 Telemetry & Alerts', image: monitoringSlideImg },
+      { title: 'Lighting & Field Networks', image: smartLightServiceImg },
+      { title: 'Enterprise & Campus Sites', image: infraSlideImg },
+      { title: 'Large-Scale Venues', image: stadiumServiceImg },
     ],
-    centerHeading: 'Centralized Telemetry & Alert Engine',
+    centerHeading: 'End-to-End Operational & Security Visibility',
     centerImage: monitoringSlideImg,
-    centerNoteLabel: 'Telemetry:',
+    centerNoteLabel: 'Governance:',
     centerNoteText:
-      'Ingests multi-sensor data streams, evaluates real-time thresholds, and delivers actionable alerts to operations teams.',
+      'Combines real-time telemetry, controlled network boundaries, and structured alerting to safeguard connected systems.',
   },
-
   'smart-pole': {
     heading: 'Smart Pole',
-    heroImage: lightingSlideImg,
+    heroImage: smartPolesImg,
     heroCaption: 'smart pole infrastructure',
     introEyebrow: 'SMART CITY • STREET ASSETS',
-    introTitle: 'Multi-Function Smart Poles for Modern Streets',
+    introTitle: 'It has a major role as a basic infrastructure for Smart Cities',
     introLead:
-      'Consolidates street lighting, environmental/traffic sensors, connectivity nodes, and auxiliary power into sleek, modular Smart Poles.',
+'The smart pole has a major role as the basic infrastructure of the smart city and is also animportant part of the (5G) network construction. As a new generation of information infrastructure, it has integrated multiple functions such as cameras, advertising screens,electric charging, small base stations, etc., which can collect, transmit and issue data onlighting, security, municipal management, meteorology, environmental protection,communications, and so on.',
     introBullets: [
-      'Reduces street clutter by combining multiple functions in one pole',
+      '✓ LED street lights and controllers.',
+      ' ✓ Surveillance Cameras.',
+       '✓ IoT sensors, charging stations, and billboards.',
+       ' ✓ Central controller / controller distributors.',
       'Modular bays ready for sensors, cameras, Wi-Fi/5G, and smart controllers',
       'Remote diagnostics, power metering, and streamlined maintenance',
     ],
-    introImage: smartLightServiceImg,
-    pillarsHeading: 'ADVANTAGES OF SMART POLES',
+    introImage: smartPoleImg,
+    pillarsHeading: 'HIGHLY SECURE SCALABLE AND AVAILABLE',
     pillars: [
       {
-        title: 'MODULAR DESIGN',
+        title: 'SECURE',
         points: [
-          'Adapts easily to current needs while staying ready for future add-ons.',
-          'Avoids repeated civil trenching when adding new city sensors.',
-          'Keeps urban streetscapes clean and well-organized.',
+          'Secure - Deploy data management systems with major service/utility providers.',
         ],
       },
       {
-        title: 'CONNECTED EDGE',
+        title: 'SCALABLE',
         points: [
-          'Hosts edge devices along roads, plazas, campuses, and boulevards.',
-          'Supports continuous data backhaul and local control logic.',
-          'Enables smarter neighborhood and corridor services.',
+          'Scalable - Manage millions of endpoints',
         ],
       },
       {
-        title: 'LIFECYCLE EFFICIENCY',
+        title: 'AVAILABLE',
         points: [
-          'Remote health checks pinpoint issues without guesswork.',
-          'Simplifies spare parts and scheduled field servicing.',
-          'Built for durable outdoor operation in KSA climates.',
+          'Available – Hybrid cloud platform support, clustering, and high availability support and assurance.',
         ],
       },
     ],
@@ -363,18 +389,18 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'TOP.TECH delivers Smart Pole solutions from concept and hardware selection to installation, commissioning, and central management integration.',
       'Each deployment is engineered for safety, weather resistance, and seamless expansion across smart districts.',
     ],
-    turnkeyImage: lightingSlideImg,
+    turnkeyImage: smartPolesImg,
     modulesHeading: 'SMART POLE INTEGRATIONS',
     modules: [
       { title: 'Adaptive Street Lighting', image: smartLightServiceImg },
-      { title: 'Urban Sensor Nodes', image: citySlideImg },
-      { title: 'Remote Diagnostics', image: monitoringSlideImg },
+      { title: 'Urban Sensor Nodes', image: smartPoleRefImg1 },
+      { title: 'Remote Diagnostics', image: smartPoleRefImg },
       { title: 'Corridor & Boulevard Rollouts', image: infraSlideImg },
-      { title: 'Campus & District Poles', image: lightingSlideImg },
-      { title: 'Public Plaza & Stadium Zones', image: stadiumServiceImg },
+      { title: 'Campus & District Poles', image: smartPolesImg },
+      { title: 'Public Plaza & Stadium Zones', image: smartPoleRefImg2 },
     ],
     centerHeading: 'Modular Smart Pole Architecture',
-    centerImage: lightingSlideImg,
+    centerImage: smartPolesImg,
     centerNoteLabel: 'Integration:',
     centerNoteText:
       'Combines lighting control, sensor interfaces, and remote management in a unified street-level infrastructure node.',
@@ -444,7 +470,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
 
   'smart-lighting': {
     heading: 'Smart Street Lighting',
-    heroImage: smartLightServiceImg,
+    heroImage: smartLightImg,
     heroCaption: 'smart street lighting',
     introEyebrow: 'LIGHTING CONTROL & ENERGY',
     introTitle: 'Automated Dimming, Fault Alerts & Smart Control',
@@ -455,7 +481,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'Instant outage, lamp fault, and power anomaly notifications',
       'Centralized monitoring and measurable energy savings across corridors',
     ],
-    introImage: lightingSlideImg,
+    introImage: smartPolesImg,
     pillarsHeading: 'SMART LIGHTING ADVANTAGES',
     pillars: [
       {
@@ -487,15 +513,16 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'TOP.TECH provides complete Smart Street Lighting solutions including controllers, gateways, central management software, and field commissioning.',
       'Engineered for reliable operation across Saudi Arabia’s demanding outdoor environments.',
     ],
-    turnkeyImage: lightingSlideImg,
+    turnkeyImage: smartPolesImg,
     modulesHeading: 'STREET LIGHTING DEPLOYMENTS',
     modules: [
       { title: 'Highways & Expressways', image: smartLightServiceImg },
-      { title: 'City Avenues & Boulevards', image: lightingSlideImg },
-      { title: 'Automated Fault Diagnostics', image: monitoringSlideImg },
-      { title: 'Smart Pole Lighting', image: citySlideImg },
-      { title: 'Industrial & Logistics Yards', image: infraSlideImg },
-      { title: 'Stadium & Precinct Lighting', image: stadiumServiceImg },
+      { title: 'Streetlight Lifetime Predictor', image: lightingControlImg },
+      { title: 'Easy to Use Map Views', image: lightingMapImg },
+      { title: 'Intuitive Dashboards', image: lightingDashboardImg },
+      { title: ' Real-Time Control for Quick Troubleshooting', image: lightingTimeImg },
+      { title: 'Dimming Scheduler with Astronomical SupportSmart Pole Lighting', image: lightingDimImg },
+
     ],
     centerHeading: 'Centralized Lighting Control & Telemetry',
     centerImage: smartLightServiceImg,
@@ -505,64 +532,74 @@ export const SMART_SOLUTION_FULL_PAGES = {
   },
 
   'smart-security': {
-    heading: 'Smart Monitoring',
-    heroImage: monitoringSlideImg,
-    heroCaption: 'security & continuous monitoring',
-    introEyebrow: 'GOVERNANCE & RESILIENCE',
-    introTitle: 'Continuous Oversight, Segmentation & Compliance Alignment',
+    heading: 'Smart Stadium',
+    heroImage: smartStadiumImg,
+    heroCaption: 'smart stadium',
+    introEyebrow: 'SMART VENUE & ARENA SYSTEMS',
+    introTitle: 'Intelligent Stadium Operations & Fan Experience',
     introLead:
-      'Structured monitoring and security controls designed to protect connected infrastructure, telemetry networks, and enterprise operations.',
+      'We specialize in designing and integrating connected digital systems for modern stadiums and sports arenas across Saudi Arabia including :',
     introBullets: [
-      'Alignment with NCA ECC and data protection principles',
-      'Network segmentation between OT/IoT field devices and core systems',
-      'Continuous monitoring, audit readiness, and hardening practices',
+      'Sports Arenas',
+      'Match-Day Concourses',
+      'Fan Zones & Plazas',
+      'VIP & Media Suites',
+      'Event Parking Hubs',
+      'Multi-Use Venues',
     ],
-    introImage: smartInfraServiceImg,
-    pillarsHeading: 'SECURITY & OVERSIGHT PILLARS',
+    introImage: stadiumServiceImg,
+    pillarsHeading: 'POWERFUL BENEFITS OF SMART STADIUM SYSTEMS',
     pillars: [
       {
-        title: 'ISOLATION & SEGMENTATION',
+        title: 'FAN EXPERIENCE',
         points: [
-          'Separates field sensor/IoT traffic from sensitive enterprise networks.',
-          'Limits lateral movement and reduces exposure surface.',
-          'Enforces controlled access paths across connected assets.',
+          'Accelerates stadium entry with smart gates, ticket validation, and clear crowd guidance.',
+          'Improves spectator movement across concourses, seating blocks, and service areas.',
+          'Delivers real-time digital wayfinding and event updates throughout match day.',
+          'Reduces queue congestion before kick-off and after final whistle.',
+          'Creates a safer, smoother, and more memorable venue journey for every visitor.',
         ],
       },
       {
-        title: 'CONTINUOUS MONITORING',
+        title: 'VENUE OPERATIONS',
         points: [
-          'Tracks system availability, configuration drift, and alert events.',
-          'Supports rapid incident investigation and response workflows.',
-          'Keeps operational logs structured for audits.',
+          'Centralizes lighting, security, parking, and facility telemetry into a single control view.',
+          'Enables rapid coordination across operations and security teams during live events.',
+          'Monitors structural health, power loads, and environmental comfort continuously.',
+          'Automates scene transitions between normal days, training, and major fixtures.',
+          'Builds historical performance records for future stadium expansion and maintenance.',
         ],
       },
       {
-        title: 'REGULATORY ALIGNMENT',
+        title: 'SAFETY & MOBILITY',
         points: [
-          'Built around Saudi cybersecurity and governance expectations.',
-          'Documents architecture and controls for enterprise reviews.',
-          'Supports long-term resilience as infrastructure scales.',
+          'Combines IP surveillance, access control, and crowd flow monitoring for high-density safety.',
+          'Guides incoming vehicles with smart parking availability and license plate recognition.',
+          'Detects bottlenecks or anomalies early to support fast emergency response.',
+          'Supports compliance with national safety and cybersecurity frameworks.',
+          'Scales smoothly for high-attendance tournaments and live entertainment events.',
         ],
       },
     ],
     turnkeyParagraphs: [
-      'TOP.TECH integrates security and continuous monitoring directly into Smart Infrastructure and IoT deployments across Saudi Arabia.',
-      'Our engineering team helps organizations maintain reliable uptime alongside strong governance and visibility.',
+      'TOP.TECH offers the design, supply, and implementation of complete smart stadium monitoring and control systems tailored to venue requirements.',
+      'TOP.TECH provides cutting-edge, turnkey solutions for modern sports and entertainment infrastructure with experienced engineering and project management.',
+      'We combine intelligent surveillance, smart parking, lighting control, and real-time telemetry into a cohesive solution implemented by the TOP.TECH team.',
     ],
-    turnkeyImage: smartInfraServiceImg,
-    modulesHeading: 'PROTECTED DOMAINS',
+    turnkeyImage: monitoringSlideImg,
+    modulesHeading: 'STADIUM APPLICATIONS',
     modules: [
-      { title: 'Critical Infrastructure', image: smartInfraServiceImg },
-      { title: 'Smart City Command', image: citySlideImg },
-      { title: '24/7 Telemetry & Alerts', image: monitoringSlideImg },
-      { title: 'Lighting & Field Networks', image: smartLightServiceImg },
-      { title: 'Enterprise & Campus Sites', image: infraSlideImg },
-      { title: 'Large-Scale Venues', image: stadiumServiceImg },
+      { title: 'Arena & Pitch Lighting', image: sportsLedRef1 },
+      { title: 'Perimeter & Gate Security', image: sportsLedRef2 },
+      { title: 'Stadium Parking & ANPR', image: sportsLedRef3 },
+      { title: 'Match-Day Control Room', image: sportsLedRef4 },
+      { title: 'Canopy & Structural SHM', image: sportsLedRef5 },
+      { title: 'Connected Venue Precinct', image: sportsLedRef6 },
     ],
-    centerHeading: 'End-to-End Operational & Security Visibility',
-    centerImage: monitoringSlideImg,
-    centerNoteLabel: 'Governance:',
+    centerHeading: 'Smart Venue Telemetry',
+    centerImage: sportsLedHero,
+    centerNoteLabel: 'Systems:',
     centerNoteText:
-      'Combines real-time telemetry, controlled network boundaries, and structured alerting to safeguard connected systems.',
+      'TOP.TECH’s integrated stadium architecture connects cameras, access points, parking sensors, lighting controllers, and environmental/structural monitors into a unified command platform.',
   },
 };

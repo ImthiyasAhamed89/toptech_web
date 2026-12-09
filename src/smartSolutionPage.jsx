@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  BRAND,
   SMART_SOLUTION_PAGES,
   SMART_INFRASTRUCTURE_DETAIL,
   SMART_SOLUTION_FULL_PAGES,
@@ -64,6 +63,13 @@ export default function SmartSolutionPage({
     SMART_SOLUTION_FULL_PAGES?.[parentPage?.slug] ||
     SMART_SOLUTION_FULL_PAGES?.['smart-city'] ||
     {};
+
+  const introGallery =
+    Array.isArray(detail.introImages) && detail.introImages.length > 0
+      ? detail.introImages
+      : detail.introImage
+      ? [detail.introImage]
+      : [];
 
   return (
     <main className="tt-subpage">
@@ -297,13 +303,21 @@ export default function SmartSolutionPage({
                   </ul>
                 )}
               </div>
-              {detail.introImage && (
-                <div className="tt-shm-split-media">
-                  <img
-                    src={detail.introImage}
-                    alt={detail.introTitle || activePage.title}
-                    className="tt-shm-side-img"
-                  />
+
+              {introGallery.length > 0 && (
+                <div
+                  className={`tt-shm-split-media${
+                    introGallery.length > 1 ? ' tt-shm-split-media--dual' : ''
+                  }`}
+                >
+                  {introGallery.map((imgSrc, idx) => (
+                    <img
+                      key={`${imgSrc}-${idx}`}
+                      src={imgSrc}
+                      alt={`${detail.introTitle || activePage.title} ${idx + 1}`}
+                      className="tt-shm-side-img"
+                    />
+                  ))}
                 </div>
               )}
             </section>
@@ -327,30 +341,6 @@ export default function SmartSolutionPage({
                 </div>
               </section>
             )}
-
-            <section className="tt-shm-split tt-shm-digitex">
-              <div className="tt-shm-split-text">
-                {(Array.isArray(detail.turnkeyParagraphs)
-                  ? detail.turnkeyParagraphs
-                  : []
-                ).map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-                <p>
-                  Delivered by <strong>{BRAND?.name || 'TOP.TECH'}</strong> in{' '}
-                  {BRAND?.city || 'Riyadh, Saudi Arabia'}.
-                </p>
-              </div>
-              {detail.turnkeyImage && (
-                <div className="tt-shm-split-media">
-                  <img
-                    src={detail.turnkeyImage}
-                    alt={detail.heading || activePage.title}
-                    className="tt-shm-side-img"
-                  />
-                </div>
-              )}
-            </section>
 
             {Array.isArray(detail.modules) && detail.modules.length > 0 && (
               <section className="tt-shm-section">
@@ -409,108 +399,3 @@ export default function SmartSolutionPage({
     </main>
   );
 }
-// import React from 'react';
-// import { BRAND, SMART_SOLUTION_PAGES } from './topTechData';
-// import './SmartSolution.css';
-
-// function findSolutionEntry(slug) {
-//   for (const item of SMART_SOLUTION_PAGES) {
-//     if (item.slug === slug) {
-//       return { page: item, parent: null };
-//     }
-//     if (Array.isArray(item.children)) {
-//       const childMatch = item.children.find((child) => child.slug === slug);
-//       if (childMatch) {
-//         return { page: childMatch, parent: item };
-//       }
-//     }
-//   }
-//   return { page: SMART_SOLUTION_PAGES[0], parent: null };
-// }
-
-// export default function SmartSolutionPage({ slug, onSelectPage, onBackHome }) {
-//   const { page: pageData, parent } = findSolutionEntry(slug);
-//   const smartCityItem = SMART_SOLUTION_PAGES.find(
-//     (item) => item.slug === 'smart-city'
-//   );
-
-//   return (
-//     <main className="tt-subpage">
-//       <div className="tt-container">
-//         <div className="tt-subpage-top">
-//           <button
-//             type="button"
-//             className="tt-btn tt-btn-ghost tt-btn-sm"
-//             onClick={onBackHome}
-//           >
-//             ← Back to Home
-//           </button>
-
-//           <div className="tt-subpage-tabs">
-//             {SMART_SOLUTION_PAGES.map((tab) => {
-//               const isTabActive =
-//                 tab.slug === pageData.slug || parent?.slug === tab.slug;
-
-//               return (
-//                 <button
-//                   key={tab.slug}
-//                   type="button"
-//                   className={`tt-subpage-tab${isTabActive ? ' is-active' : ''}`}
-//                   onClick={() => onSelectPage(tab.slug)}
-//                 >
-//                   {tab.title}
-//                 </button>
-//               );
-//             })}
-//           </div>
-//         </div>
-
-//         {/* Smart City sub-tabs when viewing Smart City or one of its 4 modules */}
-//         {(pageData.slug === 'smart-city' || parent?.slug === 'smart-city') &&
-//           smartCityItem?.children && (
-//             <div className="tt-subpage-subtabs">
-//               {smartCityItem.children.map((sub) => (
-//                 <button
-//                   key={sub.slug}
-//                   type="button"
-//                   className={`tt-subpage-subtab${
-//                     sub.slug === pageData.slug ? ' is-active' : ''
-//                   }`}
-//                   onClick={() => onSelectPage(sub.slug)}
-//                 >
-//                   {sub.title}
-//                 </button>
-//               ))}
-//             </div>
-//           )}
-
-//         <section className="tt-subpage-card">
-//           <span className="tt-eyebrow">
-//             {parent ? `${parent.title.toUpperCase()} • ` : 'SMART SOLUTION • '}
-//             {BRAND.name.toUpperCase()}
-//           </span>
-//           <h1>{pageData.title}</h1>
-//           <p className="tt-subpage-lead">{pageData.subtitle}</p>
-//           <p className="tt-subpage-body">{pageData.summary}</p>
-
-//           <h3>Key Capabilities</h3>
-//           <ul className="tt-subpage-list">
-//             {pageData.highlights.map((point) => (
-//               <li key={point}>✓ {point}</li>
-//             ))}
-//           </ul>
-
-//           <div className="tt-subpage-cta">
-//             <button
-//               type="button"
-//               className="tt-btn tt-btn-primary"
-//               onClick={onBackHome}
-//             >
-//               Request Consultation on Home Page
-//             </button>
-//           </div>
-//         </section>
-//       </div>
-//     </main>
-//   );
-// }   

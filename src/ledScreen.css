@@ -1,0 +1,198 @@
+.tt-led-page {
+  min-height: calc(100vh - 140px);
+  padding: 2.75rem 0 4.5rem;
+  background: #f8fafc;
+}
+
+.tt-led-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tt-led-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tt-led-tab {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tt-led-tab.is-active {
+  background: #0a192f;
+  border-color: #0a192f;
+  color: #ffffff;
+}
+
+.tt-led-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 2.5rem;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+}
+
+.tt-led-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.25rem;
+  align-items: center;
+  margin-bottom: 2.75rem;
+}
+
+.tt-led-hero-copy h1 {
+  margin: 0.35rem 0 0.65rem;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  line-height: 1.15;
+  color: #0284c7;
+}
+
+.tt-led-subtitle {
+  margin: 0 0 0.85rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #0284c7;
+}
+
+.tt-led-summary {
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.tt-led-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.tt-led-hero-img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+  display: block;
+}
+
+.tt-led-sec-title {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+}
+
+.tt-led-ref-section {
+  margin-bottom: 2.5rem;
+}
+
+.tt-led-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tt-led-ref-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.tt-led-ref-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.tt-led-ref-card figcaption {
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tt-led-specs-section {
+  margin-bottom: 2.25rem;
+}
+
+.tt-led-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tt-led-spec-box {
+  background: #0a192f;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 14px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tt-led-spec-box span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7dd3fc;
+}
+
+.tt-led-spec-box strong {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.tt-led-cta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (max-width: 900px) {
+  .tt-led-hero-grid,
+  .tt-led-ref-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tt-led-specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tt-led-card {
+    padding: 1.35rem;
+  }
+
+  .tt-led-highlights,
+  .tt-led-specs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
