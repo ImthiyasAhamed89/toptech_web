@@ -1,31 +1,47 @@
-import infraSlideImg from './assets/infra_page_main.jpg';
-import infraHeroImg from './assets/infra-hero.jpg';
-import monitoringSlideImg from './assets/smartmonitoring1001.jpg';
-import smartPolesImg from './assets/smart-poles-intro.png';
-import citySlideImg from './assets/digi-infra.jpg';
-import smartPoleImg from './assets/smart-poles-1.jpg';
-import smartCityServiceImg from './assets/smart-city.jpeg';
-import smartLightServiceImg from './assets/smart-light.jpg';
-import smartMonitorImg from './assets/smart-monitor-intro.jpg';
-import smartParkingImg from './assets/smart-parking.jpg';
-import secondSecurityImg from './assets/second-security.jpg';
-import smartStadiumImg from './assets/smart-stadium-intro.webp';
-import lightingDimImg from './assets/lighting-dim.jpeg';
-import lightingControlImg from './assets/lighting-control.png';
-import lightingMapImg from './assets/lighting-map.png';
-import lightingDashboardImg from './assets/lighting-dash.png';
-import lightingTimeImg from './assets/lighting-time.jpg';
-import smartLightImg from './assets/smart-light-intro.jpg';
-import sportsLedHero from './assets/led-sports-hero.JPG';
-import sportsLedRef1 from './assets/led-sports-ref1.jpg';
-import sportsLedRef2 from './assets/led-sports-ref2.webp';
-import sportsLedRef3 from './assets/led-sports-ref3.jpg';
-import sportsLedRef4 from './assets/led-sports-ref4.jpg';
-import sportsLedRef5 from './assets/led-sports-ref5.jpg';
-import sportsLedRef6 from './assets/led-sports-ref6.jpeg';
-import smartPoleRefImg from './assets/pole-ref.jpg';
-import smartPoleRefImg1 from './assets/pole-ref1.jpg';
-import smartPoleRefImg2 from './assets/pole-ref2.png';
+import infraSlideImg from '../assets/smart-infra-images/infra_page_main.jpg';
+import infraHeroImg from '../assets/smart-infra-images/infra-hero.jpg';
+import smartInfraRef1 from '../assets/smart-infra-images/smart-infra-ref1.jpg';
+import smartInfraRef2 from '../assets/smart-infra-images/smart-infra-ref2.jpg';
+import smartInfraRef3 from '../assets/smart-infra-images/smart-infra-ref3.jpg';
+import smartInfraRef4 from '../assets/smart-infra-images/smart-infra-ref4.webp';
+import smartInfraRef5 from '../assets/smart-infra-images/smart-infra-ref5.jpg';
+import smartInfraRef6 from '../assets/smart-infra-images/smart-infra-ref6.jpg';
+
+import monitoringSlideImg from '../assets/smartmonitoring1001.jpg';
+import citySlideImg from '../assets/smart-infra-images/digi-infra.jpg';
+import smartCityServiceImg from '../assets/smart-city.jpeg';
+import smartLightServiceImg from '../assets/smart-light-images/smart-light.jpg';
+import smartMonitorImg from '../assets/smart-monitor-intro.jpg';
+import secondSecurityImg from '../assets/second-security.jpg';
+import smartStadiumImg from '../assets/led-sports-images/smart-stadium-intro.webp';
+import lightingDimImg from '../assets/smart-light-images/lighting-dim.jpeg';
+import lightingControlImg from '../assets/smart-light-images/lighting-control.png';
+import lightingMapImg from '../assets/smart-light-images/lighting-map.png';
+import lightingDashboardImg from '../assets/smart-light-images/lighting-dash.png';
+import lightingTimeImg from '../assets/smart-light-images/lighting-time.jpg';
+import smartLightImg from '../assets/smart-light-images/smart-light-intro.jpg';
+import sportsLedHero from '../assets/led-sports-images/led-sports-hero.JPG';
+import sportsLedRef1 from '../assets/led-sports-images/led-sports-ref1.jpg';
+import sportsLedRef2 from '../assets/led-sports-images/led-sports-ref2.webp';
+import sportsLedRef3 from '../assets/led-sports-images/led-sports-ref3.jpg';
+import sportsLedRef4 from '../assets/led-sports-images/led-sports-ref4.jpg';
+import sportsLedRef5 from '../assets/led-sports-images/led-sports-ref5.jpg';
+import sportsLedRef6 from '../assets/led-sports-images/led-sports-ref6.jpeg';
+import smartPoleImg from '../assets/smart-poles-images/smart-poles-1.jpg';
+import smartPolesImg from '../assets/smart-poles-images/smart-poles-intro.png';
+import smartPoleRefImg from '../assets/smart-poles-images/pole-ref.jpg';
+import smartPoleRefImg1 from '../assets/smart-poles-images/pole-ref1.jpg';
+import smartPoleRefImg2 from '../assets/smart-poles-images/pole-ref2.png';
+import smartParkingImg from '../assets/smartParking-images/smart-parking.jpg';
+import smartParkingIntro from '../assets/smartParking-images/smart-parking-intro.webp';
+import smartParkingImg1 from '../assets/smartParking-images/smart-parking-hero1.webp';
+import smartParkingHero from '../assets/smartParking-images/smart-parking-hero.jpg';
+import smartParkingRef1 from '../assets/smartParking-images/smart-parking-ref.webp';
+import smartParkingRef2 from '../assets/smartParking-images/smart-parking-ref2.jpg';
+import smartParkingRef3 from '../assets/smartParking-images/smart-parking-ref3.jpg';
+import smartParkingRef4 from '../assets/smartParking-images/smart-parking-ref4.webp';
+import smartParkingRef5 from '../assets/smartParking-images/smart-parking-ref5.jpg';
+import smartParkingRef6 from '../assets/smartParking-images/smart-parking-ref6.jpg';
 
 
 
@@ -33,8 +49,11 @@ import smartPoleRefImg2 from './assets/pole-ref2.png';
 
 
 
-import smartInfraServiceImg from './assets/healthmonitoring_pic.jpg';
-import stadiumServiceImg from './assets/stadium.jpg';
+
+import smartInfraMainImg from '../assets/smart-infra-images/smart-infra-main.webp';
+
+import smartInfraServiceImg from '../assets/smart-infra-images/smart-infra-intro1.webp';
+import stadiumServiceImg from '../assets/stadium.jpg';
 
 export const SMART_SOLUTION_PAGES = [
   {
@@ -140,16 +159,16 @@ export const SMART_INFRASTRUCTURE_DETAIL = {
     'TOP.TECH provides cutting-edge, turnkey solutions for your modern infrastructure needs. We manage our system designs with the latest Project Management methodologies that are handled by well-experienced engineers.',
     'We are introducing a well-known European company DIGITEX products and solutions to the kingdom for Structural Health Monitoring Systems and implementation by TOP.TECH team.',
   ],
-  digitexImage: monitoringSlideImg,
+  digitexImage: smartInfraMainImg,
 
   applicationsHeading: 'APPLICATIONS',
   applications: [
-    { title: 'Bridge Monitoring Systems', image: smartInfraServiceImg },
-    { title: 'Building Monitoring System', image: smartCityServiceImg },
-    { title: 'Dam Monitoring System', image: monitoringSlideImg },
-    { title: 'Mines Monitoring System', image: infraSlideImg },
-    { title: 'Campus Monitoring System', image: smartLightServiceImg },
-    { title: 'SHM for any application', image: stadiumServiceImg },
+    { title: 'Bridge Monitoring Systems', image: smartInfraRef1 },
+    { title: 'Building Monitoring System', image: smartInfraRef2 },
+    { title: 'Dam Monitoring System', image: smartInfraRef3 },
+    { title: 'Mines Monitoring System', image: smartInfraRef4 },
+    { title: 'Campus Monitoring System', image: smartInfraRef5 },
+    { title: 'SHM for any application', image: smartInfraRef6 },
   ],
 
   cityMonitoringHeading: 'Smart Sensors',
@@ -161,71 +180,10 @@ export const SMART_INFRASTRUCTURE_DETAIL = {
 
 // Full Rich Page Content for ALL Other Smart Solution Dropdown Items
 export const SMART_SOLUTION_FULL_PAGES = {
-  // 'smart-city': {
-  //   heading: 'Smart City',
-  //   heroImage: citySlideImg,
-  //   heroCaption: 'smart city ecosystem',
-  //   introEyebrow: 'SMART CITY PLATFORM',
-  //   introTitle: 'Connected Urban Operations & Command',
-  //   introLead:
-  //     'TOP.TECH delivers integrated Smart City architectures for municipalities, economic zones, and enterprise developments across Saudi Arabia.',
-  //   introBullets: [
-  //     'Centralized command dashboards with real-time IoT sensor telemetry',
-  //     'Cross-system automation across mobility, lighting, parking, and utilities',
-  //     'Scalable cloud and on-premise deployment aligned with Saudi Vision 2030',
-  //   ],
-  //   introImage: smartCityServiceImg,
-  //   pillarsHeading: 'KEY SMART CITY PILLARS',
-  //   pillars: [
-  //     {
-  //       title: 'URBAN TELEMETRY',
-  //       points: [
-  //         'Aggregates live field data from distributed municipal and commercial sensors.',
-  //         'Standardizes event streams for instant operational visibility.',
-  //         'Supports high-density deployments across districts and corridors.',
-  //       ],
-  //     },
-  //     {
-  //       title: 'COMMAND & AUTOMATION',
-  //       points: [
-  //         'Rule-based alerts detect anomalies before service bottlenecks escalate.',
-  //         'Coordinates field teams with clear incident logs and SLA tracking.',
-  //         'Reduces manual dispatch delays across city operations.',
-  //       ],
-  //     },
-  //     {
-  //       title: 'SUSTAINABILITY & SCALE',
-  //       points: [
-  //         'Tracks energy, environmental, and asset utilization metrics over time.',
-  //         'Integrates seamlessly with Smart Pole, Smart Parking, and Waste systems.',
-  //         'Built for long-term expansion across KSA smart developments.',
-  //       ],
-  //     },
-  //   ],
-  //   turnkeyParagraphs: [
-  //     'TOP.TECH designs, supplies, and integrates end-to-end Smart City platforms tailored to municipal and enterprise requirements in Riyadh and across the Kingdom.',
-  //     'From edge sensor hardware and resilient connectivity to centralized command software, our engineering team handles full lifecycle delivery.',
-  //   ],
-  //   turnkeyImage: monitoringSlideImg,
-  //   modulesHeading: 'CONNECTED SMART CITY MODULES',
-  //   modules: [
-  //     { title: 'Smart Parking', image: smartCityServiceImg },
-  //     { title: 'Smart Monitoring', image: monitoringSlideImg },
-  //     { title: 'Smart Pole', image: smartPolesImg },
-  //     { title: 'Smart Waste Management', image: infraSlideImg },
-  //     { title: 'Smart Street Lighting', image: smartLightServiceImg },
-  //     { title: 'Smart Infrastructure', image: smartInfraServiceImg },
-  //   ],
-  //   centerHeading: 'Unified Urban Command Center',
-  //   centerImage: citySlideImg,
-  //   centerNoteLabel: 'Architecture:',
-  //   centerNoteText:
-  //     'Connects field gateways, wireless/fiber backhaul, and centralized analytics into a single operational view for real-time city decision-making.',
-  // },
-
+ 
   'smart-parking': {
     heading: 'Smart Parking',
-    heroImage: smartCityServiceImg,
+    heroImage: smartParkingHero,
     heroCaption: 'smart parking management',
     introEyebrow: 'SMART CITY • MOBILITY',
     introTitle: 'Intelligent Bay Occupancy & Guidance Systems',
@@ -236,7 +194,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'Dynamic LED guidance signage to cut cruising and congestion',
       'Occupancy analytics, peak-hour reporting, and permit/zone insights',
     ],
-    introImage: citySlideImg,
+    introImage: smartParkingIntro,
     pillarsHeading: 'WHY SMART PARKING MATTERS',
     pillars: [
       {
@@ -271,15 +229,15 @@ export const SMART_SOLUTION_FULL_PAGES = {
     turnkeyImage: monitoringSlideImg,
     modulesHeading: 'PARKING & MOBILITY APPLICATIONS',
     modules: [
-      { title: 'Commercial & Mall Parking', image: smartCityServiceImg },
-      { title: 'Municipal Street Bays', image: citySlideImg },
-      { title: 'Corporate & Campus Lots', image: smartLightServiceImg },
-      { title: 'Live Bay Telemetry', image: monitoringSlideImg },
-      { title: 'Guidance & Signage Sync', image: infraSlideImg },
-      { title: 'Stadium & Venue Parking', image: stadiumServiceImg },
+      { title: 'Commercial & Mall Parking', image: smartParkingRef1 },
+      { title: 'Municipal Street Bays', image: smartParkingRef2 },
+      { title: 'Corporate & Campus Lots', image: smartParkingRef3 },
+      { title: 'Live Bay Telemetry', image: smartParkingRef4 },
+      { title: 'Guidance & Signage Sync', image: smartParkingRef5 },
+      { title: 'Stadium & Venue Parking', image: smartParkingRef6 },
     ],
     centerHeading: 'Real-Time Occupancy & Zone Analytics',
-    centerImage: citySlideImg,
+    centerImage: smartParkingImg1,
     centerNoteLabel: 'System Scope:',
     centerNoteText:
       'Supports ground/overhead bay sensing, real-time occupancy dashboards, automated threshold alerts, and multi-site reporting.',

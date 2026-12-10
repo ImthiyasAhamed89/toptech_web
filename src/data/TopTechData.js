@@ -1,63 +1,63 @@
-import infraSlideImg from './assets/smartinfra1001.jpg';
-import monitoringSlideImg from './assets/smartmonitoring1001.jpg';
-import lightingSlideImg from './assets/smartlight1001.jpg';
-import citySlideImg from './assets/smartcity1001.jpg';
-import topTechLogo from './assets/topTechLogo.png';
-import isoCertImg from './assets/iso_certificates.jpg';
-import cscLicenseImg from './assets/iot_license.jpg';
+import infraSlideImg from '../assets/smart-infra-images/smartinfra1001.jpg';
+import monitoringSlideImg from '../assets/smartmonitoring1001.jpg';
+import lightingSlideImg from '../assets/smart-light-images/smartlight1001.jpg';
+import citySlideImg from '../assets/smartcity1001.jpg';
+import topTechLogo from '../assets/logos/topTechLogo.png';
+import isoCertImg from '../assets/iso_certificates.jpg';
+import cscLicenseImg from '../assets/iot_license.jpg';
 
-import smartCityServiceImg from './assets/smart-city.jpeg';
-import smartLightServiceImg from './assets/smart-light.jpg';
-import smartInfraServiceImg from './assets/smart-infra.jpg';
-import stadiumServiceImg from './assets/stadium.jpg';
+import smartCityServiceImg from '../assets/smart-city.jpeg';
+import smartLightServiceImg from '../assets/smart-light-images/smart-light.jpg';
+import smartInfraServiceImg from '../assets/smart-infra-images/smart-infra.jpg';
+import stadiumServiceImg from '../assets/stadium.jpg';
 
-import client1Img from './assets/client-1.png';
-import client2Img from './assets/client-2.png';
-import client3Img from './assets/client-3.webp';
-import client4Img from './assets/client-4.jpg';
-import client5Img from './assets/client-5.jpg';
-import client6Img from './assets/client-6.png';
-import client7Img from './assets/client-7.png';
-
-
-import partner1Img from './assets/partner-1.webp';
-import partner2Img from './assets/partner-2.png';
-import partner3Img from './assets/partner-3.jpg';
-import partner4Img from './assets/partner-4.jpg'; 
-import partner5Img from './assets/partner-5.webp';
-import partner6Img from './assets/partner-6.png'; 
-
-import indoorLedHero from './assets/led-in-Hero.webp';
-import indoorLedRef1 from './assets/led-in-ref1.jpg';
-import indoorLedRef2 from './assets/led-in-ref2.jpg';
-import indoorLedRef3 from './assets/led-in-ref3.jpg';
-import indoorLedRef4 from './assets/led-in-ref4.jpg';
+import client1Img from '../assets/client-images/client-1.png';
+import client2Img from '../assets/client-images/client-2.png';
+import client3Img from '../assets/client-images/client-3.webp';
+import client4Img from '../assets/client-images/client-4.jpg';
+import client5Img from '../assets/client-images/client-5.jpg';
+import client6Img from '../assets/client-images/client-6.png';
+import client7Img from '../assets/client-images/client-7.png';
 
 
-import outdoorLedHero from './assets/ledHero.webp';
-import outdoorLedRef1 from './assets/led-out-ref1.webp';
-import outdoorLedRef0 from './assets/led-out-ref0.png';
-import outdoorLedRef3 from './assets/led-out-ref3.webp';
-import outdoorLedRef4 from './assets/led-out-ref4.webp';
-import outdoorLedRef5 from './assets/led-out-ref5.jpg';
-import outdoorLedRef6 from './assets/led-out-ref6.webp';
+import partner1Img from '../assets/partner-images/partner-1.webp';
+import partner2Img from '../assets/partner-images/partner-2.png';
+import partner3Img from '../assets/partner-images/partner-3.jpg';
+import partner4Img from '../assets/partner-images/partner-4.jpg'; 
+import partner5Img from '../assets/partner-images/partner-5.webp';
+import partner6Img from '../assets/partner-images/partner-6.png'; 
+
+import indoorLedHero from '../assets/led-indoor-images/led-in-Hero.webp';
+import indoorLedRef1 from '../assets/led-indoor-images/led-in-ref1.jpg';
+import indoorLedRef2 from '../assets/led-indoor-images/led-in-ref2.jpg';
+import indoorLedRef3 from '../assets/led-indoor-images/led-in-ref3.jpg';
+import indoorLedRef4 from '../assets/led-indoor-images/led-in-ref4.jpg';
 
 
-import dmsLedHero from './assets/dms-hero.jpg';
-import dmsLedRef1 from './assets/led-dms-ref.jpg';
-import dmsLedRef2 from './assets/led-dms-ref2.jpg';
-import dmsLedRef3 from './assets/dms1.jpg';
-import dmsLedRef4 from './assets/dms-ref.jpg';
-import dmsLedRef5 from './assets/dms-ref2.jpg';
-import dmsLedRef6 from './assets/dms-ref3.png';
+import outdoorLedHero from '../assets/led-outdoor-images/ledHero.webp';
+import outdoorLedRef1 from '../assets/led-outdoor-images/led-out-ref1.webp';
+import outdoorLedRef0 from '../assets/led-outdoor-images/led-out-ref0.png';
+import outdoorLedRef3 from '../assets/led-outdoor-images/led-out-ref3.webp';
+import outdoorLedRef4 from '../assets/led-outdoor-images/led-out-ref4.webp';
+import outdoorLedRef5 from '../assets/led-outdoor-images/led-out-ref5.jpg';
+import outdoorLedRef6 from '../assets/led-outdoor-images/led-out-ref6.webp';
 
-import sportsLedHero from './assets/led-sports-hero.JPG';
-import sportsLedRef1 from './assets/led-sports-ref1.jpg';
-import sportsLedRef2 from './assets/led-sports-ref2.webp';
-import sportsLedRef3 from './assets/led-sports-ref3.jpg';
-import sportsLedRef4 from './assets/led-sports-ref4.jpg';
-import sportsLedRef5 from './assets/led-sports-ref5.jpg';
-import sportsLedRef6 from './assets/led-sports-ref6.jpeg';
+
+import dmsLedHero from '../assets/dms-images/dms-hero.jpg';
+import dmsLedRef1 from '../assets/dms-images/led-dms-ref.jpg';
+import dmsLedRef2 from '../assets/dms-images/led-dms-ref2.jpg';
+import dmsLedRef3 from '../assets/dms-images/dms1.jpg';
+import dmsLedRef4 from '../assets/dms-images/dms-ref.jpg';
+import dmsLedRef5 from '../assets/dms-images/dms-ref2.jpg';
+import dmsLedRef6 from '../assets/dms-images/dms-ref3.png';
+
+import sportsLedHero from '../assets/led-sports-images/led-sports-hero.JPG';
+import sportsLedRef1 from '../assets/led-sports-images/led-sports-ref1.jpg';
+import sportsLedRef2 from '../assets/led-sports-images/led-sports-ref2.webp';
+import sportsLedRef3 from '../assets/led-sports-images/led-sports-ref3.jpg';
+import sportsLedRef4 from '../assets/led-sports-images/led-sports-ref4.jpg';
+import sportsLedRef5 from '../assets/led-sports-images/led-sports-ref5.jpg';
+import sportsLedRef6 from '../assets/led-sports-images/led-sports-ref6.jpeg';
 
 
 export const BRAND = {

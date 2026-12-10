@@ -3,8 +3,8 @@ import {
   SMART_SOLUTION_PAGES,
   SMART_INFRASTRUCTURE_DETAIL,
   SMART_SOLUTION_FULL_PAGES,
-} from './TopTechData';
-import './smartSolution.css';
+} from '../data/TopTechData';
+import '../styles/smartSolution.css';
 
 export default function SmartSolutionPage({
   slug,
@@ -32,17 +32,28 @@ export default function SmartSolutionPage({
     }
   };
 
-  let parentPage = pages[0] || {
-    slug: 'smart-city',
-    title: 'Smart City',
-    highlights: [],
-  };
-  let activePage = parentPage;
+  const smartCityGroup = pages.find((item) => item.slug === 'smart-city');
+  const smartCityChildren = Array.isArray(smartCityGroup?.children)
+    ? smartCityGroup.children
+    : [];
+
+  // Standalone top tabs exclude group-only "Smart City"
+  const standaloneTabs = pages.filter(
+    (item) => item.slug !== 'smart-city' && !item.isGroupOnly
+  );
+
+  let parentPage = null;
+  let activePage = null;
 
   for (const item of pages) {
     if (item.slug === slug) {
-      parentPage = item;
-      activePage = item;
+      if (item.isGroupOnly && Array.isArray(item.children) && item.children.length > 0) {
+        parentPage = item;
+        activePage = item.children[0];
+      } else {
+        parentPage = item;
+        activePage = item;
+      }
       break;
     }
     if (Array.isArray(item.children)) {
@@ -55,13 +66,21 @@ export default function SmartSolutionPage({
     }
   }
 
+  if (!activePage) {
+    const fallbackGroup = smartCityGroup;
+    parentPage = fallbackGroup || standaloneTabs[0] || pages[0];
+    activePage =
+      fallbackGroup?.children?.[0] || standaloneTabs[0] || pages[0];
+  }
+
   const currentSlug = activePage?.slug || slug;
+  const isSmartCityChild = smartCityChildren.some((c) => c.slug === currentSlug);
   const isSmartInfra = currentSlug === 'smart-infrastructure';
   const shm = SMART_INFRASTRUCTURE_DETAIL || {};
   const detail =
     SMART_SOLUTION_FULL_PAGES?.[currentSlug] ||
     SMART_SOLUTION_FULL_PAGES?.[parentPage?.slug] ||
-    SMART_SOLUTION_FULL_PAGES?.['smart-city'] ||
+    SMART_SOLUTION_FULL_PAGES?.['smart-parking'] ||
     {};
 
   const introGallery =
@@ -85,12 +104,12 @@ export default function SmartSolutionPage({
           </button>
 
           <div className="tt-subpage-tabs">
-            {pages.map((item) => (
+            {standaloneTabs.map((item) => (
               <button
                 key={item.slug}
                 type="button"
                 className={`tt-subpage-tab${
-                  item.slug === parentPage.slug ? ' is-active' : ''
+                  item.slug === currentSlug ? ' is-active' : ''
                 }`}
                 onClick={() => handleSelect(item.slug)}
               >
@@ -100,10 +119,10 @@ export default function SmartSolutionPage({
           </div>
         </div>
 
-        {/* Sub-tabs if parent has children */}
-        {Array.isArray(parentPage.children) && parentPage.children.length > 0 && (
+        {/* Sub-tabs shown when inside Smart City solutions (Parking, Monitoring, Pole, Waste) */}
+        {isSmartCityChild && smartCityChildren.length > 0 && (
           <div className="tt-subpage-subtabs">
-            {parentPage.children.map((child) => (
+            {smartCityChildren.map((child) => (
               <button
                 key={child.slug}
                 type="button"

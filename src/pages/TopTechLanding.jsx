@@ -6,13 +6,13 @@ import {
   ABOUT_US_DATA,
   CLIENTS_DATA,
   PARTNERS_DATA,
-} from './TopTechData';
-import SmartSolutionDropdown from './smartSolutionDropdown';
+} from '../data/TopTechData';
+import SmartSolutionDropdown from '../components/smartSolutionDropdown';
 import SmartSolutionPage from './smartSolutionPage';
-import LedScreenDropdown from './ledScreenDropdown';
+import LedScreenDropdown from '../components/ledScreenDropdown';
 import LedScreenPage from './ledScreenPage';
-import './TopTechLanding.css';
-import topTechLogo from './assets/topTechLogo.jpg';
+import '../styles/TopTechLanding.css';
+import topTechLogo from '../assets/logos/topTechLogo.jpg';
 
 export default function TopTechLanding() {
   const [activeSlide, setActiveSlide] = useState(0);

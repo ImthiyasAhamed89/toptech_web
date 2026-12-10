@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { SMART_SOLUTION_PAGES } from './TopTechData';
-import './smartSolution.css';
+import { SMART_SOLUTION_PAGES } from '../data/TopTechData';
+import '../styles/smartSolution.css';
 
 export default function SmartSolutionDropdown({
   activeSlug,

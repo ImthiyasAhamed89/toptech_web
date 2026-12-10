@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LED_SCREEN_PAGES } from './TopTechData';
+import { LED_SCREEN_PAGES } from '../data/TopTechData';
 
 export default function LedScreenDropdown({ activeSlug, onSelectPage }) {
   const [open, setOpen] = useState(false);
