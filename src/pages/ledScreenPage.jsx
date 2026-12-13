@@ -50,6 +50,9 @@ export default function LedScreenPage({ slug, onSelectPage, onBackHome }) {
                 {activePage.summary && (
                   <p className="tt-led-summary">{activePage.summary}</p>
                 )}
+                {activePage.description && (
+                 <p className="tt-led-description">{activePage.description}</p>
+                 )}
 
               {/* 4 Key Highlights */}
               <ul className="tt-led-highlights">

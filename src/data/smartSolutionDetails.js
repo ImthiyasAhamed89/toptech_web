@@ -7,11 +7,11 @@ import smartInfraRef4 from '../assets/smart-infra-images/smart-infra-ref4.webp';
 import smartInfraRef5 from '../assets/smart-infra-images/smart-infra-ref5.jpg';
 import smartInfraRef6 from '../assets/smart-infra-images/smart-infra-ref6.jpg';
 
-import monitoringSlideImg from '../assets/smartmonitoring1001.jpg';
+import monitoringSlideImg from '../assets/smart-monitor-images/smartmonitoring1001.jpg';
 import citySlideImg from '../assets/smart-infra-images/digi-infra.jpg';
-import smartCityServiceImg from '../assets/smart-city.jpeg';
+import smartCityServiceImg from '../assets/service-images/smart-city.jpeg';
 import smartLightServiceImg from '../assets/smart-light-images/smart-light.jpg';
-import smartMonitorImg from '../assets/smart-monitor-intro.jpg';
+import smartMonitorImg from '../assets/smart-monitor-images/smart-monitor-intro.jpg';
 import secondSecurityImg from '../assets/second-security.jpg';
 import smartStadiumImg from '../assets/led-sports-images/smart-stadium-intro.webp';
 import lightingDimImg from '../assets/smart-light-images/lighting-dim.jpeg';
@@ -42,6 +42,28 @@ import smartParkingRef3 from '../assets/smartParking-images/smart-parking-ref3.j
 import smartParkingRef4 from '../assets/smartParking-images/smart-parking-ref4.webp';
 import smartParkingRef5 from '../assets/smartParking-images/smart-parking-ref5.jpg';
 import smartParkingRef6 from '../assets/smartParking-images/smart-parking-ref6.jpg';
+import smartWasteHeroImg from '../assets/smart-waste-images/smart-waste-hero.jpg';
+import smartWasteIntroImg from '../assets/smart-waste-images/smart-waste-intro.png';
+import smartWasteRef1Img from '../assets/smart-waste-images/smart-waste-ref1.jpg';
+import smartWasteRef2Img from '../assets/smart-waste-images/smart-waste-ref2.jpg';
+import smartWasteRef3Img from '../assets/smart-waste-images/smart-waste-ref3.webp';
+import smartWasteRef4Img from '../assets/smart-waste-images/smart-waste-ref4.jpg';
+import smartWasteRef5Img from '../assets/smart-waste-images/smart-waste-ref5.jpg';
+import smartWasteRef6Img from '../assets/smart-waste-images/smart-waste-ref6.jpg';
+import smartWasteIntro2Img from '../assets/smart-waste-images/smart-waste-intro2.webp';
+
+import smartMonitorRef1Img from '../assets/smart-monitor-images/smart-monitor-ref1.jpg';
+import smartMonitorRef2Img from '../assets/smart-monitor-images/smart-monitor-ref2.avif';
+import smartMonitorRef3Img from '../assets/smart-monitor-images/smart-monitor-ref3.webp';
+import smartMonitorRef4Img from '../assets/smart-monitor-images/smart-monitor-ref4.jpg';
+import smartMonitorRef5Img from '../assets/smart-monitor-images/smart-monitor-ref5.webp';
+// import smartmonitorRef6Img from '../assets/smart-waste-images/smart-monitor-ref6.jpg';
+import smartMonitorIntro1Img from '../assets/smart-monitor-images/smart-monitor-intro1.webp';
+
+
+
+
+
 
 
 
@@ -53,7 +75,7 @@ import smartParkingRef6 from '../assets/smartParking-images/smart-parking-ref6.j
 import smartInfraMainImg from '../assets/smart-infra-images/smart-infra-main.webp';
 
 import smartInfraServiceImg from '../assets/smart-infra-images/smart-infra-intro1.webp';
-import stadiumServiceImg from '../assets/stadium.jpg';
+import stadiumServiceImg from '../assets/service-images/stadium.jpg';
 
 export const SMART_SOLUTION_PAGES = [
   {
@@ -188,7 +210,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
     introEyebrow: 'SMART CITY • MOBILITY',
     introTitle: 'Intelligent Bay Occupancy & Guidance Systems',
     introLead:
-      'Real-time parking bay detection and dynamic guidance designed for commercial complexes, hospitals, public venues, and city districts.',
+      'IoT bay-by-bay occupancy detection with LED directional signs and bay indicators for airports, malls, office towers, hotels, and rail stations. Delivers near-100% counting accuracy, faster driver guidance across floors/zones, higher space utilization, and real-time operator analytics.',
     introBullets: [
       'Live available vs. occupied bay status across zones and levels',
       'Dynamic LED guidance signage to cut cruising and congestion',
@@ -256,7 +278,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'Network segmentation between OT/IoT field devices and core systems',
       'Continuous monitoring, audit readiness, and hardening practices',
     ],
-    introImage: smartParkingImg,
+    introImage: smartMonitorIntro1Img,
     introImages: [smartParkingImg, secondSecurityImg],
     pillarsHeading: 'SECURITY & OVERSIGHT PILLARS',
     pillars: [
@@ -293,14 +315,14 @@ export const SMART_SOLUTION_FULL_PAGES = {
     modulesHeading: 'PROTECTED DOMAINS',
     modules: [
       { title: 'Critical Infrastructure', image: smartInfraServiceImg },
-      { title: 'Smart City Command', image: citySlideImg },
-      { title: '24/7 Telemetry & Alerts', image: monitoringSlideImg },
-      { title: 'Lighting & Field Networks', image: smartLightServiceImg },
-      { title: 'Enterprise & Campus Sites', image: infraSlideImg },
-      { title: 'Large-Scale Venues', image: stadiumServiceImg },
+      { title: 'Smart City Command', image: smartMonitorRef1Img },
+      { title: '24/7 Telemetry & Alerts', image: smartMonitorRef2Img },
+      { title: 'Lighting & Field Networks', image: smartMonitorRef3Img },
+      { title: 'Enterprise & Campus Sites', image: smartMonitorRef4Img },
+      { title: 'Large-Scale Venues', image: smartMonitorRef5Img },
     ],
     centerHeading: 'End-to-End Operational & Security Visibility',
-    centerImage: monitoringSlideImg,
+    centerImage: smartMonitorIntro1Img,
     centerNoteLabel: 'Governance:',
     centerNoteText:
       'Combines real-time telemetry, controlled network boundaries, and structured alerting to safeguard connected systems.',
@@ -318,8 +340,8 @@ export const SMART_SOLUTION_FULL_PAGES = {
       ' ✓ Surveillance Cameras.',
        '✓ IoT sensors, charging stations, and billboards.',
        ' ✓ Central controller / controller distributors.',
-      'Modular bays ready for sensors, cameras, Wi-Fi/5G, and smart controllers',
-      'Remote diagnostics, power metering, and streamlined maintenance',
+      // 'Modular bays ready for sensors, cameras, Wi-Fi/5G, and smart controllers',
+      // 'Remote diagnostics, power metering, and streamlined maintenance',
     ],
     introImage: smartPoleImg,
     pillarsHeading: 'HIGHLY SECURE SCALABLE AND AVAILABLE',
@@ -344,7 +366,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       },
     ],
     turnkeyParagraphs: [
-      'TOP.TECH delivers Smart Pole solutions from concept and hardware selection to installation, commissioning, and central management integration.',
+      'Multi-functional IoT street pole integrating smart dimmable LED lighting, public Wi-Fi hotspot, CCTV surveillance camera, temporary EV charging point, emergency call intercom linked to dispatch, digital advertising screen, and environmental sensors (PM2.5, PM10, temperature, humidity, barometric pressure, wind speed, and noise).',
       'Each deployment is engineered for safety, weather resistance, and seamless expansion across smart districts.',
     ],
     turnkeyImage: smartPolesImg,
@@ -366,7 +388,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
 
   'smart-waste-management': {
     heading: 'Smart Waste Management',
-    heroImage: infraSlideImg,
+    heroImage: smartWasteHeroImg,
     heroCaption: 'smart waste management',
     introEyebrow: 'SMART CITY • SUSTAINABILITY',
     introTitle: 'Fill-Level Monitoring & Dynamic Collection Routing',
@@ -377,7 +399,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       'Dynamic collection routes that cut fuel use and fleet mileage',
       'Zone-level waste generation analytics and operational reporting',
     ],
-    introImage: smartCityServiceImg,
+    introImage: smartWasteIntroImg,
     pillarsHeading: 'SMART WASTE BENEFITS',
     pillars: [
       {
@@ -412,15 +434,15 @@ export const SMART_SOLUTION_FULL_PAGES = {
     turnkeyImage: monitoringSlideImg,
     modulesHeading: 'WASTE & COLLECTION SCENARIOS',
     modules: [
-      { title: 'Municipal & District Bins', image: smartCityServiceImg },
-      { title: 'Commercial & Retail Zones', image: citySlideImg },
-      { title: 'Fill-Level Telemetry', image: monitoringSlideImg },
-      { title: 'Smart Fleet & Routing', image: infraSlideImg },
-      { title: 'Campus & Facility Waste', image: smartLightServiceImg },
-      { title: 'High-Footfall Venues', image: stadiumServiceImg },
+      { title: 'Municipal & District Bins', image: smartWasteRef1Img },
+      { title: 'Commercial & Retail Zones', image: smartWasteRef2Img },
+      { title: 'Fill-Level Telemetry', image: smartWasteRef3Img },
+      { title: 'Smart Fleet & Routing', image: smartWasteRef4Img },
+      { title: 'Campus & Facility Waste', image: smartWasteRef5Img },
+      { title: 'High-Footfall Venues', image: smartWasteRef6Img },
     ],
     centerHeading: 'Smart Fill-Level & Route Control',
-    centerImage: smartCityServiceImg,
+    centerImage: smartWasteIntro2Img,
     centerNoteLabel: 'Operations:',
     centerNoteText:
       'Monitors container fill levels in real time, flags overflow risks early, and optimizes collection schedules across service zones.',
