@@ -3,6 +3,7 @@ import {
   BRAND,
   SLIDESHOW_DATA,
   SERVICES_DATA,
+  lifecycleSteps,
   ABOUT_US_DATA,
   CLIENTS_DATA,
   PARTNERS_DATA,
@@ -32,7 +33,9 @@ export default function TopTechLanding() {
   const [shakingCardId, setShakingCardId] = useState(null);
 
   useEffect(() => {
-    if (isPaused || activeSolutionSlug || activeLedSlug) return undefined;
+    if (isPaused || activeSolutionSlug || activeLedSlug || !SLIDESHOW_DATA?.length) {
+      return undefined;
+    }
 
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % SLIDESHOW_DATA.length);
@@ -78,12 +81,14 @@ export default function TopTechLanding() {
   };
 
   const handlePrevSlide = () => {
+    if (!SLIDESHOW_DATA?.length) return;
     setActiveSlide((prev) =>
       prev === 0 ? SLIDESHOW_DATA.length - 1 : prev - 1
     );
   };
 
   const handleNextSlide = () => {
+    if (!SLIDESHOW_DATA?.length) return;
     setActiveSlide((prev) => (prev + 1) % SLIDESHOW_DATA.length);
   };
 
@@ -104,8 +109,8 @@ export default function TopTechLanding() {
     setSubmitted(true);
   };
 
-  const currentSlide = SLIDESHOW_DATA[activeSlide];
-  const logoSrc = BRAND.logo || topTechLogo;
+  const currentSlide = SLIDESHOW_DATA?.[activeSlide] || SLIDESHOW_DATA?.[0];
+  const logoSrc = BRAND?.logo || topTechLogo;
 
   return (
     <div className="tt-page">
@@ -220,115 +225,118 @@ export default function TopTechLanding() {
       ) : (
         <main className="tt-main-content">
           {/* Auto-Sliding Modern Showcase */}
-          <section
-            id="top"
-            className="tt-hero-slider"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            aria-label="Featured Smart Solutions Slideshow"
-          >
-            <div className="tt-container tt-slide-content-wrap">
-              <div className="tt-slide-glass">
-                <div className="tt-slide-card-bg-layers" aria-hidden="true">
-                  {SLIDESHOW_DATA.map((slide, index) => (
-                    <div
-                      key={slide.id}
-                      className={`tt-slide-card-bg${
-                        index === activeSlide ? ' is-active' : ''
-                      }`}
-                      style={{ backgroundImage: `url(${slide.image})` }}
-                    />
-                  ))}
-                  <div className="tt-slide-card-overlay" />
-                </div>
-
-                <div className="tt-slide-glass-inner">
-                  <span className="tt-slide-pill">{currentSlide.tag}</span>
-                  <h1 className="tt-slide-title">{currentSlide.title}</h1>
-                  <p className="tt-slide-sub">{currentSlide.subtitle}</p>
-
-                  <div className="tt-slide-badges">
-                    {currentSlide.highlights.map((item) => (
-                      <span key={item} className="tt-slide-badge">
-                        ✓ {item}
-                      </span>
+          {currentSlide && (
+            <section
+              id="top"
+              className="tt-hero-slider"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              aria-label="Featured Smart Solutions Slideshow"
+            >
+              <div className="tt-container tt-slide-content-wrap">
+                <div className="tt-slide-glass">
+                  <div className="tt-slide-card-bg-layers" aria-hidden="true">
+                    {SLIDESHOW_DATA.map((slide, index) => (
+                      <div
+                        key={`${slide.id || 'slide'}-${index}`}
+                        className={`tt-slide-card-bg${
+                          index === activeSlide ? ' is-active' : ''
+                        }`}
+                        style={{ backgroundImage: `url(${slide.image})` }}
+                      />
                     ))}
+                    <div className="tt-slide-card-overlay" />
                   </div>
 
-                  <div className="tt-slide-actions">
-                    <a
-                      href={currentSlide.ctaHref}
-                      className="tt-btn tt-btn-primary"
-                    >
-                      {currentSlide.ctaText}
-                    </a>
-                    <a href="#contact" className="tt-btn tt-btn-slide-ghost">
-                      Request Consultation
-                    </a>
+                  <div className="tt-slide-glass-inner">
+                    <span className="tt-slide-pill">{currentSlide.tag}</span>
+                    <h1 className="tt-slide-title">{currentSlide.title}</h1>
+                    <p className="tt-slide-sub">{currentSlide.subtitle}</p>
+
+                    <div className="tt-slide-badges">
+                      {Array.isArray(currentSlide.highlights) &&
+                        currentSlide.highlights.map((item, idx) => (
+                          <span key={`${item}-${idx}`} className="tt-slide-badge">
+                            ✓ {item}
+                          </span>
+                        ))}
+                    </div>
+
+                    <div className="tt-slide-actions">
+                      <a
+                        href={currentSlide.ctaHref}
+                        className="tt-btn tt-btn-primary"
+                      >
+                        {currentSlide.ctaText}
+                      </a>
+                      <a href="#contact" className="tt-btn tt-btn-slide-ghost">
+                        Request Consultation
+                      </a>
+                    </div>
                   </div>
+                </div>
+
+                {/* Slide Selector Strip */}
+                <div
+                  className="tt-slide-thumbnails"
+                  role="tablist"
+                  aria-label="Choose slide"
+                >
+                  {SLIDESHOW_DATA.map((slide, index) => {
+                    const isActive = index === activeSlide;
+                    const shortLabel = slide.tag.replace(/^\d+\s*•\s*/, '');
+
+                    return (
+                      <button
+                        key={`thumb-${slide.id || index}-${index}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveSlide(index)}
+                        className={`tt-thumb-btn${isActive ? ' is-active' : ''}`}
+                      >
+                        <span className="tt-thumb-num">0{index + 1}</span>
+                        <span className="tt-thumb-label">{shortLabel}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Slide Selector Strip */}
-              <div
-                className="tt-slide-thumbnails"
-                role="tablist"
-                aria-label="Choose slide"
+              {/* Prev / Next Arrows */}
+              <button
+                type="button"
+                className="tt-arrow-btn tt-arrow-prev"
+                onClick={handlePrevSlide}
+                aria-label="Previous slide"
               >
-                {SLIDESHOW_DATA.map((slide, index) => {
-                  const isActive = index === activeSlide;
-                  const shortLabel = slide.tag.replace(/^\d+\s*•\s*/, '');
+                ‹
+              </button>
+              <button
+                type="button"
+                className="tt-arrow-btn tt-arrow-next"
+                onClick={handleNextSlide}
+                aria-label="Next slide"
+              >
+                ›
+              </button>
 
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveSlide(index)}
-                      className={`tt-thumb-btn${isActive ? ' is-active' : ''}`}
-                    >
-                      <span className="tt-thumb-num">0{index + 1}</span>
-                      <span className="tt-thumb-label">{shortLabel}</span>
-                    </button>
-                  );
-                })}
+              {/* Bottom Progress Dots */}
+              <div className="tt-slide-dots">
+                {SLIDESHOW_DATA.map((slide, index) => (
+                  <button
+                    key={`dot-${slide.id || index}-${index}`}
+                    type="button"
+                    aria-label={`Go to slide ${index + 1}`}
+                    onClick={() => setActiveSlide(index)}
+                    className={`tt-dot-btn${
+                      index === activeSlide ? ' is-active' : ''
+                    }`}
+                  />
+                ))}
               </div>
-            </div>
-
-            {/* Prev / Next Arrows */}
-            <button
-              type="button"
-              className="tt-arrow-btn tt-arrow-prev"
-              onClick={handlePrevSlide}
-              aria-label="Previous slide"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="tt-arrow-btn tt-arrow-next"
-              onClick={handleNextSlide}
-              aria-label="Next slide"
-            >
-              ›
-            </button>
-
-            {/* Bottom Progress Dots */}
-            <div className="tt-slide-dots">
-              {SLIDESHOW_DATA.map((slide, index) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  aria-label={`Go to slide ${index + 1}`}
-                  onClick={() => setActiveSlide(index)}
-                  className={`tt-dot-btn${
-                    index === activeSlide ? ' is-active' : ''
-                  }`}
-                />
-              ))}
-            </div>
-          </section>
+            </section>
+          )}
 
           {/* Services Section */}
           <section id="services" className="tt-section">
@@ -343,35 +351,96 @@ export default function TopTechLanding() {
               </div>
 
               <div className="tt-services-grid">
-                {SERVICES_DATA.map((service) => {
-                  const isShaking = shakingCardId === service.id;
+                {Array.isArray(SERVICES_DATA) &&
+                  SERVICES_DATA.map((service, index) => {
+                    const uniqueServiceKey = `${service.id || 'service'}-${index}`;
+                    const isShaking = shakingCardId === uniqueServiceKey;
 
-                  return (
-                    <article
-                      key={service.id}
-                      id={service.id}
-                      onClick={() => handleCardClick(service.id)}
-                      onAnimationEnd={() => {
-                        if (isShaking) setShakingCardId(null);
-                      }}
-                      className={`tt-service-card tt-service-card--bg${
-                        isShaking ? ' tt-shake' : ''
-                      }`}
-                      style={{
-                        backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.55) 55%, rgba(7, 11, 20, 0.82) 100%), url(${service.image})`,
-                      }}
+                    return (
+                      <article
+                        key={uniqueServiceKey}
+                        id={service.id}
+                        onClick={() => handleCardClick(uniqueServiceKey)}
+                        onAnimationEnd={() => {
+                          if (isShaking) setShakingCardId(null);
+                        }}
+                        className={`tt-service-card tt-service-card--bg${
+                          isShaking ? ' tt-shake' : ''
+                        }`}
+                        style={{
+                          backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.55) 55%, rgba(7, 11, 20, 0.82) 100%), url(${service.image})`,
+                        }}
+                      >
+                        <div className="tt-service-code">{service.code}</div>
+                        <h3>{service.title}</h3>
+                        <p>{service.description}</p>
+                        <ul className="tt-service-points">
+                          {Array.isArray(service.points) &&
+                            service.points.map((pt, ptIdx) => (
+                              <li key={`${pt}-${ptIdx}`}>• {pt}</li>
+                            ))}
+                        </ul>
+                      </article>
+                    );
+                  })}
+              </div>
+            </div>
+          </section>
+
+          {/* Lifecycle Support Section - Right After Services */}
+          <section className="lifecycle-section" id="lifecycle">
+            <div className="lifecycle-container">
+              <div className="lifecycle-header">
+                <span className="lifecycle-kicker">END-TO-END EXCELLENCE</span>
+                <h2 className="lifecycle-title">
+                  Key Advantages &amp; Lifecycle Support
+                </h2>
+                <p className="lifecycle-subtitle">
+                  From initial system engineering and custom R&amp;D to
+                  commissioning and a 10-year 24/7 support commitment.
+                </p>
+              </div>
+
+              <div className="lifecycle-timeline">
+                {Array.isArray(lifecycleSteps) &&
+                  lifecycleSteps.map((item, index) => (
+                    <div
+                      className="lifecycle-step"
+                      key={`${item.step || 'step'}-${index}`}
                     >
-                      <div className="tt-service-code">{service.code}</div>
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
-                      <ul className="tt-service-points">
-                        {service.points.map((pt) => (
-                          <li key={pt}>• {pt}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  );
-                })}
+                      {/* Left / Top Step Connector */}
+                      <div className="lifecycle-marker">
+                        <div className="lifecycle-number">{item.step}</div>
+                        {index !== lifecycleSteps.length - 1 && (
+                          <div className="lifecycle-line" />
+                        )}
+                      </div>
+
+                      {/* Right / Bottom Content Card */}
+                      <div className="lifecycle-card">
+                        <div className="lifecycle-card-top">
+                          <span className="lifecycle-badge">{item.badge}</span>
+                          <span className="lifecycle-stage">
+                            Phase {item.step}
+                          </span>
+                        </div>
+                        <h3 className="lifecycle-card-title">{item.title}</h3>
+                        <p className="lifecycle-card-desc">{item.description}</p>
+
+                        <div className="lifecycle-tags">
+                          {Array.isArray(item.highlights) &&
+                            item.highlights.map((tag, i) => (
+                              <span
+                                className="lifecycle-tag"
+                                key={`${tag}-${i}`}
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
               </div>
             </div>
           </section>
@@ -390,7 +459,7 @@ export default function TopTechLanding() {
               <div className="tt-about-feature-grid">
                 <div className="tt-about-story">
                   {ABOUT_US_DATA.paragraphs.slice(0, 5).map((text, idx) => (
-                    <p key={idx} className="tt-about-paragraph">
+                    <p key={`story-top-${idx}`} className="tt-about-paragraph">
                       {text}
                     </p>
                   ))}
@@ -422,7 +491,7 @@ export default function TopTechLanding() {
               <div className="tt-about-csc-grid">
                 <div className="tt-about-csc-copy">
                   {ABOUT_US_DATA.paragraphs.slice(5).map((text, idx) => (
-                    <p key={idx} className="tt-about-paragraph">
+                    <p key={`story-csc-${idx}`} className="tt-about-paragraph">
                       {text}
                     </p>
                   ))}
@@ -435,7 +504,10 @@ export default function TopTechLanding() {
                 </div>
 
                 {ABOUT_US_DATA.cscImage && (
-                  <aside className="tt-about-cert-card" aria-label="CSC License">
+                  <aside
+                    className="tt-about-cert-card"
+                    aria-label="CSC License"
+                  >
                     <div className="tt-about-cert-badge">OFFICIAL LICENSE</div>
                     <h3>{ABOUT_US_DATA.cscTitle}</h3>
                     <p className="tt-about-cert-sub">
@@ -453,22 +525,29 @@ export default function TopTechLanding() {
               </div>
 
               <div className="tt-about-mvv">
-                {ABOUT_US_DATA.pillars.map((pillar) => (
-                  <div key={pillar.title} className="tt-about-mvv-box">
-                    <h3>{pillar.title}</h3>
-                    {pillar.items ? (
-                      <div className="tt-about-values-list">
-                        {pillar.items.map((val) => (
-                          <span key={val} className="tt-about-value-chip">
-                            {val}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p>{pillar.description}</p>
-                    )}
-                  </div>
-                ))}
+                {Array.isArray(ABOUT_US_DATA.pillars) &&
+                  ABOUT_US_DATA.pillars.map((pillar, idx) => (
+                    <div
+                      key={`${pillar.title || 'pillar'}-${idx}`}
+                      className="tt-about-mvv-box"
+                    >
+                      <h3>{pillar.title}</h3>
+                      {Array.isArray(pillar.items) ? (
+                        <div className="tt-about-values-list">
+                          {pillar.items.map((val, valIdx) => (
+                            <span
+                              key={`${val}-${valIdx}`}
+                              className="tt-about-value-chip"
+                            >
+                              {val}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p>{pillar.description}</p>
+                      )}
+                    </div>
+                  ))}
               </div>
 
               <div className="tt-about-experts">
@@ -477,17 +556,22 @@ export default function TopTechLanding() {
                 </h3>
 
                 <div className="tt-about-metrics">
-                  {ABOUT_US_DATA.metrics.map((metric) => (
-                    <div key={metric.label} className="tt-about-metric-card">
-                      <strong>{metric.value}</strong>
-                      <span>{metric.label}</span>
-                    </div>
-                  ))}
+                  {Array.isArray(ABOUT_US_DATA.metrics) &&
+                    ABOUT_US_DATA.metrics.map((metric, idx) => (
+                      <div
+                        key={`${metric.label || 'metric'}-${idx}`}
+                        className="tt-about-metric-card"
+                      >
+                        <strong>{metric.value}</strong>
+                        <span>{metric.label}</span>
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>
           </section>
-       {/* Our Valuable Clients Section */}
+
+          {/* Our Valuable Clients Section */}
           <section
             id="valuable-clients"
             className="tt-section tt-marquee-section"
@@ -505,20 +589,21 @@ export default function TopTechLanding() {
 
               <div className="tt-marquee-viewport">
                 <div className="tt-marquee-track tt-marquee-track--forward">
-                  {[...CLIENTS_DATA, ...CLIENTS_DATA].map((item, idx) => (
-                    <div
-                      key={`${item.id}-${idx}`}
-                      className="tt-marquee-item"
-                      title={item.name}
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="tt-marquee-logo"
-                        loading="lazy"
-                      />
-                    </div>
-                  ))}
+                  {[...(CLIENTS_DATA || []), ...(CLIENTS_DATA || [])].map(
+                    (item, idx) => (
+                      <div
+                        key={`client-${item.id || item.name}-${idx}`}
+                        className="tt-marquee-item"
+                        title={item.name}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="tt-marquee-logo"
+                        />
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -542,24 +627,26 @@ export default function TopTechLanding() {
 
               <div className="tt-marquee-viewport">
                 <div className="tt-marquee-track tt-marquee-track--reverse">
-                  {[...PARTNERS_DATA, ...PARTNERS_DATA].map((item, idx) => (
-                    <div
-                      key={`${item.id}-${idx}`}
-                      className="tt-marquee-item"
-                      title={item.name}
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="tt-marquee-logo"
-                        loading="lazy"
-                      />
-                    </div>
-                  ))}
+                  {[...(PARTNERS_DATA || []), ...(PARTNERS_DATA || [])].map(
+                    (item, idx) => (
+                      <div
+                        key={`partner-${item.id || item.name}-${idx}`}
+                        className="tt-marquee-item"
+                        title={item.name}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="tt-marquee-logo"
+                        />
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             </div>
           </section>
+
           {/* Contact / Consultation CTA Section */}
           <section id="contact" className="tt-section">
             <div className="tt-container tt-contact-box">
@@ -567,14 +654,14 @@ export default function TopTechLanding() {
                 <span className="tt-eyebrow">START A CONVERSATION</span>
                 <h2>Let&rsquo;s Build Your Next IOT Milestone</h2>
                 <p>
-                  As an IoT-focused enterprise across Saudi Arabia, we deliver connected
-                  sensors, smart telemetry, automated control units, and real-time monitoring
-                  solutions. Send us a quick inquiry and our engineering team will respond
-                  promptly.
+                  As an IoT-focused enterprise across Saudi Arabia, we deliver
+                  connected sensors, smart telemetry, automated control units,
+                  and real-time monitoring solutions. Send us a quick inquiry
+                  and our engineering team will respond promptly.
                 </p>
                 <div className="tt-contact-meta">
                   <div>
-                    <strong>Location:</strong> {BRAND.city}
+                    <strong>Mailing Address:</strong> {BRAND.mailingAddress}
                   </div>
                   <div>
                     <strong>Website:</strong> {BRAND.websiteUrl}
@@ -667,9 +754,15 @@ export default function TopTechLanding() {
                         onChange={handleChange}
                       >
                         <option value="Smart City">Smart City</option>
-                        <option value="Smart Infrastructure">Smart Infrastructure</option>
-                        <option value="Smart Monitoring">Smart Monitoring</option>
-                        <option value="Smart Street Lighting">Smart Street Lighting</option>
+                        <option value="Smart Infrastructure">
+                          Smart Infrastructure
+                        </option>
+                        <option value="Smart Monitoring">
+                          Smart Monitoring
+                        </option>
+                        <option value="Smart Street Lighting">
+                          Smart Street Lighting
+                        </option>
                       </select>
                     </div>
 
@@ -716,7 +809,8 @@ export default function TopTechLanding() {
             </span>
           </div>
           <div className="tt-footer-copy">
-            © Copyrights {new Date().getFullYear()} <strong>{BRAND.name}. </strong>All Rights Reserved
+            © Copyrights {new Date().getFullYear()}{' '}
+            <strong>{BRAND.name}. </strong>All Rights Reserved
           </div>
           <div className="tt-footer-links">
             <a
