@@ -99,7 +99,7 @@ export const SMART_SOLUTION_PAGES = [
   },
   {
     slug: "smart-security",
-    title: "Smart Stadium",
+    title: "Smart Stadiums",
   },
 ];
 
@@ -190,7 +190,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
     introEyebrow: "SMART CITY • CONNECTED ECOSYSTEM",
     introTitle: "Centralized Urban Control & Decision-Support Platform",
     introLead:
-      "TOP.TECH Smart City Platform is a high-reliability software suite providing centralized control, graphical data visualization, and decision-support reporting. Communicating with field sensors and measurement devices over wired and wireless networks, the platform unifies city infrastructure—including smart lighting, environmental sensing, traffic, police, and municipal administration—into one scalable cloud-connected ecosystem aligned with international sustainability standards (supporting 6 UN Sustainable Development Goals).",
+      "TOP.TECH Smart City Platform is a high-reliability software suite providing centralized control, graphical data visualization, and decision-support reporting. Communicating with field sensors and measurement devices over wired and wireless networks, the platform unifies city infrastructure—including smart street lighting, environmental sensing, traffic, police, and municipal administration—into one scalable cloud-connected ecosystem aligned with international sustainability standards (supporting 6 UN Sustainable Development Goals).",
     introBullets: [
       "Centralized command, graphical visualization, and real-time decision-support reporting",
       "Seamless wired and wireless communication across field sensors and city measurement devices",
@@ -242,7 +242,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
     centerImage: smartCityServiceImg,
     centerNoteLabel: "Platform Scope:",
     centerNoteText:
-      "Unifies smart lighting, environmental sensing, parking, waste, traffic, public safety, and municipal administration in a single cloud-connected platform.",
+      "Unifies smart street lighting, environmental sensing, parking, waste, traffic, public safety, and municipal administration in a single cloud-connected platform.",
   },
   "smart-parking": {
     heading: "Smart Parking",
@@ -502,7 +502,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       "Centralized monitoring and measurable energy savings across corridors",
     ],
     introImage: smartPolesImg,
-    pillarsHeading: "SMART LIGHTING ADVANTAGES",
+    pillarsHeading: "SMART STREET LIGHTING ADVANTAGES",
     pillars: [
       {
         title: "ENERGY SAVINGS",
@@ -534,7 +534,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       "Engineered for reliable operation across Saudi Arabia’s demanding outdoor environments.",
     ],
     turnkeyImage: smartPolesImg,
-    modulesHeading: "STREET LIGHTING DEPLOYMENTS",
+    modulesHeading: "PLATFORM FEATURES",
     modules: [
       { title: "Highways & Expressways", image: smartLightServiceImg },
       { title: "Streetlight Lifetime Predictor", image: lightingControlImg },
@@ -557,9 +557,9 @@ export const SMART_SOLUTION_FULL_PAGES = {
   },
 
   "smart-security": {
-    heading: "Smart Stadium",
+    heading: "Smart Stadiums",
     heroImage: smartStadiumImg,
-    heroCaption: "smart stadium",
+    heroCaption: "smart stadiums",
     introEyebrow: "SMART VENUE & ARENA SYSTEMS",
     introTitle: "Intelligent Stadium Operations & Fan Experience",
     introLead:
@@ -607,7 +607,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       },
     ],
     turnkeyParagraphs: [
-      "TOP TECH offers the design, supply, and implementation of complete smart stadium monitoring and control systems tailored to venue requirements.",
+      "TOP TECH offers the design, supply, and implementation of complete smart stadiums monitoring and control systems tailored to venue requirements.",
       "TOP TECH provides cutting-edge, turnkey solutions for modern sports and entertainment infrastructure with experienced engineering and project management.",
       "We combine intelligent surveillance, smart parking, lighting control, and real-time telemetry into a cohesive solution implemented by the TOP.TECH team.",
     ],

@@ -104,14 +104,26 @@ export default function LedScreenPage({
 
           {Array.isArray(activePage.specs) && activePage.specs.length > 0 && (
             <section className="tt-led-specs-section">
-              <h2 className="tt-led-sec-title">KEY SPECIFICATIONS</h2>
-              <div className="tt-led-specs-grid">
-                {activePage.specs.map((spec) => (
-                  <div key={spec.label} className="tt-led-spec-box">
-                    <span>{spec.label}</span>
-                    <strong>{spec.value}</strong>
-                  </div>
-                ))}
+              <h2 className="tt-led-sec-title">KEY TECHNICAL SPECIFICATIONS</h2>
+
+              <div className="tt-led-specs-table-wrapper">
+                <table className="tt-led-specs-table">
+                  <thead>
+                    <tr>
+                      <th>SPECIFICATION</th>
+                      <th>VALUE</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {activePage.specs.map((spec, index) => (
+                      <tr key={spec.label || index}>
+                        <td>{spec.label}</td>
+                        <td>{spec.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </section>
           )}
