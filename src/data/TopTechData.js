@@ -61,10 +61,10 @@ import sportsLedRef6 from "../assets/led-sports-images/led-sports-ref6.jpeg";
 export const BRAND = {
   name: "TOP.TECH",
   logo: topTechLogo,
-  mailingAddress: "P.O.Box 325334, Riyadh 11371, KSA",
+  mailingAddress: "P.O.Box 325334, Riyadh 13211, KSA",
   tel: "+966 11 278 3888",
   fax: "+966 11 248 8720",
-  email: "info@top.tech.sa",
+  email: "info@top-tech.sa",
   websiteUrl: "https://top-tech.sa/",
 };
 
@@ -258,7 +258,7 @@ export const SERVICES_DATA = [
     title: "SMART CITY",
     image: smartCityServiceImg,
     description:
-      "TOP.TECH  Smart City Platform is a high-reliability software suite providing centralized control, graphical data visualization, and decision-support reporting. Communicating with field sensors and measurement devices over wired and wireless networks, the platform unifies city nfrastructure",
+      "TOP.TECH  Smart City Platform is a high-reliability software suite providing centralized control, graphical data visualization, and decision-support reporting. Communicating with field sensors and measurement devices over wired and wireless networks, the platform unifies city infrastructure",
     points: [
       "smart lighting, environmental sensing, traffic, police, and municipal administration.",
       " one scalable cloud-connected ecosystem aligned",
@@ -271,10 +271,10 @@ export const SERVICES_DATA = [
     title: "SMART STREET LIGHTNING SYSTEM",
     image: smartLightServiceImg,
     description:
-      "Public street lighting provides a city-wide, 24/7 powered network acting as an urban nervous system. Our City Lighting Management Platform enables remote dimming, scheduling, fault detection, and energy savings across indoor and outdoor lighting infrastructure, while turning street poles into multi purpose hosts for cameras, environmental sensors, traffic counters, and EV chargers. ",
+      "Public street lighting provides a city-wide, 24/7 powered network acting as an urban nervous system. Our City Lighting Management Platform enables remote dimming, scheduling, fault detection, and energy savings across indoor and outdoor lighting infrastructure, while turning street poles into multi-purpose hosts for cameras, environmental sensors, traffic counters, and EV chargers. ",
     points: [
       "System architecture connects Wireless Lamp Controllers ",
-      "Gateways via Internet/GPRS to a centralMonitoring Server",
+      "Gateways via Internet/GPRS to a central Monitoring Server",
       " Personal Computer and Mobile App",
     ],
   },
@@ -403,11 +403,11 @@ export const ABOUT_US_DATA = {
   cscCaption:
     "Certified and licensed smart infrastructure and IoT capability in Saudi Arabia.",
   paragraphs: [
-    "Since 2010,  TOP.TECH has been working on technical engineering development covering both electronic circuits and software—at competitive prices for smartelectronic solutions in energy, control, and communications, backed by local manufacturing. Wereceive our clients ideas and requirements to develop flexible solutions that support their creativity and excellence.",
-    "One of our primary goals is delivering innovative electronic products and solutions grounded in clientrequirements, aspirations, and needs, complying with international standards while maintainingoutstanding performance. By executing all project phases in-house through a specialized engineeringand technical team—from initial idea and design through manufacturing, integration, and execution—we ensure efficiency in both time and cost while keeping pace with technological advancement",
-    "Our quality management system is certified to ISO9001:2015 – ISO14001:2015-ISO45001:2018. We are a single-source provider of development and integration services. We operate our own facilities to do all activities from the design stage to execution. The benefit of carrying out all decisive stages of each project in-house is that we can guarantee our customers a development process that is both time and cost-efficient.",
+    "Since 2010,  TOP.TECH has been working on technical engineering development covering both electronic circuits and software—at competitive prices for smart electronic solutions in energy, control, and communications, backed by local manufacturing. We receive our clients ideas and requirements to develop flexible solutions that support their creativity and excellence.",
+    "One of our primary goals is delivering innovative electronic products and solutions grounded in client requirements, aspirations, and needs, complying with international standards while maintaining outstanding performance. By executing all project phases in-house through a specialized engineering and technical team—from initial idea and design through manufacturing, integration, and execution—we ensure efficiency in both time and cost while keeping pace with technological advancement",
+    "Our quality management system is certified to ISO 9001:2015 – ISO 14001:2015-ISO 45001:2018. We are a single-source provider of development and integration services. We operate our own facilities to do all activities from the design stage to execution. The benefit of carrying out all decisive stages of each project in-house is that we can guarantee our customers a development process that is both time and cost-efficient.",
     "It also enables us to stay abreast of technological progress, thus substantiating the claim that TOP.TECH is a full-service provider offering top quality, expertise, experience, and an intimate understanding of industry requirements.",
-    "TOP.TECH provides smart solutions suitable for  Smart Cities Platform, Smart Lighting Systems, Smart Transportation Systems(ITS), Control Centers (CCC), SCADA Systems, Structural & Facility HealthMonitoring (SAMS)",
+    "TOP.TECH provides smart solutions suitable for  Smart Cities Platform, Smart Lighting Systems, Smart Transportation Systems(ITS), Control Centers (CCC), SCADA Systems, Structural & Facility Health Monitoring (SAMS)",
     "We are pleased if you contact us or view our website for details of our capabilities, which we put at your services as a national capability that has proven itself with technical solutions by projects with local customers.",
   ],
   pillars: [
@@ -419,7 +419,7 @@ export const ABOUT_US_DATA = {
     {
       title: "MISSION",
       description:
-        "To successfully implement smart solutions and services for our clients and partnersthrough effective planning and implementation",
+        "To successfully implement smart solutions and services for our clients and partners through effective planning and implementation",
     },
 
     {
@@ -471,7 +471,8 @@ export const LED_SCREEN_PAGES = [
       { src: indoorLedRef4, caption: "Auditorium & Command Center Display" },
     ],
     description:
-      "High-brightness, high-contrast, high-refresh-rate LED video walls for building facades, rooftops, highways, plazas, parks, and schools. Features low-color-shift LEDs, per-module brightness calibration for uniform maintenance replacement, low voltage energy-saving operation, modular sizing, and front/rear service access",
+      " Ultra-high-resolution indoor displays for conference halls, control rooms, dispatch centers, malls, hospitals, and stages. Incorporates PWM constant-current driver ICs, per-module calibration, advanced heat dissipation, front-access modular maintenance, and redundant bidirectional data transmission so screens stay active even if an inter-cabinet cable disconnects",
+
     highlights: [
       "Fine Pixel Pitch (P1.2 – P2.5)",
       "Seamless Modular Video Wall",
@@ -526,7 +527,7 @@ export const LED_SCREEN_PAGES = [
       "Remote Multi-Screen Scheduling",
     ],
     description:
-      " Ultra-high-resolution indoor displays for conference halls, control rooms, dispatch centers, malls, hospitals, and stages. Incorporates PWM constant-current driver ICs, per-module calibration, advanced heat dissipation, front-access modular maintenance, and redundant bidirectional data transmission so screens stay active even if an inter-cabinet cable disconnects",
+      "High-brightness, high-contrast, high-refresh-rate LED video walls for building facades, rooftops, highways, plazas, parks, and schools. Features low-color-shift LEDs, per-module brightness calibration for uniform maintenance replacement, low voltage energy-saving operation, modular sizing, and front/rear service access",
 
     specs: [
       {
