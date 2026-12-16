@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { SMART_SOLUTION_PAGES } from '../data/TopTechData';
-import '../styles/smartSolution.css';
+import React, { useEffect, useRef, useState } from "react";
+import { SMART_SOLUTION_PAGES } from "../data/TopTechData";
+import "../styles/smartSolution.css";
 
 export default function SmartSolutionDropdown({
   activeSlug,
@@ -22,27 +22,27 @@ export default function SmartSolutionDropdown({
     };
 
     const handleEsc = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setIsOpen(false);
         setOpenSubSlug(null);
       }
     };
 
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('keydown', handleEsc);
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEsc);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('keydown', handleEsc);
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEsc);
     };
   }, []);
 
   const handleChoose = (slug) => {
     setIsOpen(false);
     setOpenSubSlug(null);
-    if (typeof onSelectPage === 'function') {
+    if (typeof onSelectPage === "function") {
       onSelectPage(slug);
-    } else if (typeof onBackHome === 'function') {
-      onBackHome('#top');
+    } else if (typeof onBackHome === "function") {
+      onBackHome("#top");
     }
   };
 
@@ -50,7 +50,7 @@ export default function SmartSolutionDropdown({
     (item) =>
       item.slug === activeSlug ||
       (Array.isArray(item.children) &&
-        item.children.some((child) => child.slug === activeSlug))
+        item.children.some((child) => child.slug === activeSlug)),
   );
 
   return (
@@ -64,7 +64,7 @@ export default function SmartSolutionDropdown({
         aria-expanded={isOpen}
         aria-haspopup="menu"
         className={`tt-dd-trigger${
-          isOpen || isAnySmartSolutionActive ? ' is-active' : ''
+          isOpen || isAnySmartSolutionActive ? " is-active" : ""
         }`}
         onClick={() => setIsOpen((prev) => !prev)}
       >
@@ -101,12 +101,12 @@ export default function SmartSolutionDropdown({
                   type="button"
                   role="menuitem"
                   className={`tt-dd-item${
-                    isItemActive || isSubOpen ? ' is-selected' : ''
+                    isItemActive || isSubOpen ? " is-selected" : ""
                   }`}
                   onClick={() => {
                     if (hasChildren) {
                       setOpenSubSlug((prev) =>
-                        prev === item.slug ? null : item.slug
+                        prev === item.slug ? null : item.slug,
                       );
                     } else {
                       handleChoose(item.slug);
@@ -132,19 +132,18 @@ export default function SmartSolutionDropdown({
                     role="menu"
                     aria-label={`${item.title} sub-options`}
                   >
-                    {/* <button
+                    <button
                       type="button"
                       role="menuitem"
                       className={`tt-dd-item${
-                        activeSlug === item.slug ? ' is-selected' : ''
+                        activeSlug === item.slug ? " is-selected" : ""
                       }`}
                       onClick={() => handleChoose(item.slug)}
                     >
                       <div className="tt-dd-item-top">
                         <strong>All {item.title}</strong>
                       </div>
-                      <small>Overview & connected urban operations</small>
-                    </button> */}
+                    </button>
 
                     {item.children.map((child) => (
                       <button
@@ -152,7 +151,7 @@ export default function SmartSolutionDropdown({
                         type="button"
                         role="menuitem"
                         className={`tt-dd-item${
-                          activeSlug === child.slug ? ' is-selected' : ''
+                          activeSlug === child.slug ? " is-selected" : ""
                         }`}
                         onClick={() => handleChoose(child.slug)}
                       >

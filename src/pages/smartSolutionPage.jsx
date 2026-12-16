@@ -1,10 +1,10 @@
-import React from 'react';
+import React from "react";
 import {
   SMART_SOLUTION_PAGES,
   SMART_INFRASTRUCTURE_DETAIL,
   SMART_SOLUTION_FULL_PAGES,
-} from '../data/TopTechData';
-import '../styles/smartSolution.css';
+} from "../data/TopTechData";
+import "../styles/smartSolution.css";
 
 export default function SmartSolutionPage({
   slug,
@@ -14,46 +14,46 @@ export default function SmartSolutionPage({
 }) {
   const pages = Array.isArray(SMART_SOLUTION_PAGES) ? SMART_SOLUTION_PAGES : [];
 
-  const handleBack = (target = '#top') => {
-    if (typeof onBackHome === 'function') {
-      onBackHome(target);
-    } else if (typeof onNavigate === 'function') {
-      onNavigate(target);
-    } else if (typeof window !== 'undefined') {
-      window.location.hash = target;
-    }
-  };
-
   const handleSelect = (nextSlug) => {
-    if (typeof onSelectPage === 'function') {
+    if (typeof onSelectPage === "function") {
       onSelectPage(nextSlug);
-    } else if (typeof onNavigate === 'function') {
+    } else if (typeof onNavigate === "function") {
       onNavigate(nextSlug);
     }
   };
 
-  const smartCityGroup = pages.find((item) => item.slug === 'smart-city');
+  const smartCityGroup = pages.find((item) => item.slug === "smart-city");
   const smartCityChildren = Array.isArray(smartCityGroup?.children)
     ? smartCityGroup.children
     : [];
 
-  // Standalone top tabs exclude group-only "Smart City"
-  const standaloneTabs = pages.filter(
-    (item) => item.slug !== 'smart-city' && !item.isGroupOnly
+  const smartCitySubTabs = smartCityGroup
+    ? [
+        {
+          slug: smartCityGroup.slug || "smart-city",
+          title: smartCityGroup.title || "Smart City",
+        },
+        ...smartCityChildren,
+      ]
+    : [];
+
+  const otherTopTabs = pages.filter(
+    (item) => item.slug !== "smart-city" && !item.isGroupOnly,
   );
+  const topTabs = [
+    ...(smartCityGroup
+      ? [{ slug: "smart-city", title: smartCityGroup.title || "Smart City" }]
+      : []),
+    ...otherTopTabs,
+  ];
 
   let parentPage = null;
   let activePage = null;
 
   for (const item of pages) {
     if (item.slug === slug) {
-      if (item.isGroupOnly && Array.isArray(item.children) && item.children.length > 0) {
-        parentPage = item;
-        activePage = item.children[0];
-      } else {
-        parentPage = item;
-        activePage = item;
-      }
+      parentPage = item;
+      activePage = item;
       break;
     }
     if (Array.isArray(item.children)) {
@@ -67,88 +67,103 @@ export default function SmartSolutionPage({
   }
 
   if (!activePage) {
-    const fallbackGroup = smartCityGroup;
-    parentPage = fallbackGroup || standaloneTabs[0] || pages[0];
-    activePage =
-      fallbackGroup?.children?.[0] || standaloneTabs[0] || pages[0];
+    parentPage = smartCityGroup || topTabs[0] || pages[0];
+    activePage = smartCityGroup || topTabs[0] || pages[0];
   }
 
-  const currentSlug = activePage?.slug || slug;
-  const isSmartCityChild = smartCityChildren.some((c) => c.slug === currentSlug);
-  const isSmartInfra = currentSlug === 'smart-infrastructure';
+  const currentSlug = activePage?.slug || slug || "smart-city";
+  const isSmartCitySection =
+    currentSlug === "smart-city" ||
+    smartCityChildren.some((c) => c.slug === currentSlug);
+  const isSmartInfra = currentSlug === "smart-infrastructure";
   const shm = SMART_INFRASTRUCTURE_DETAIL || {};
+
   const detail =
     SMART_SOLUTION_FULL_PAGES?.[currentSlug] ||
     SMART_SOLUTION_FULL_PAGES?.[parentPage?.slug] ||
-    SMART_SOLUTION_FULL_PAGES?.['smart-parking'] ||
+    SMART_SOLUTION_FULL_PAGES?.["smart-city"] ||
+    SMART_SOLUTION_FULL_PAGES?.["smart-parking"] ||
     {};
-
+  const selectedServiceName = isSmartInfra
+    ? shm.heading || "Smart Infrastructure"
+    : activePage?.title || detail.heading || "Smart City";
+  const handleBack = (target = "#top", selectedService = "") => {
+    const serviceToPass = selectedService || selectedServiceName;
+    if (typeof onBackHome === "function") {
+      onBackHome(target, serviceToPass);
+    } else if (typeof onNavigate === "function") {
+      onNavigate(target, serviceToPass);
+    } else if (typeof window !== "undefined") {
+      window.location.hash = target;
+    }
+  };
   const introGallery =
     Array.isArray(detail.introImages) && detail.introImages.length > 0
       ? detail.introImages
       : detail.introImage
-      ? [detail.introImage]
-      : [];
+        ? [detail.introImage]
+        : [];
 
   return (
     <main className="tt-subpage">
       <div className="tt-container">
-        {/* Top Navigation Bar */}
         <div className="tt-subpage-top">
           <button
             type="button"
             className="tt-btn tt-btn-ghost tt-btn-sm"
-            onClick={() => handleBack('#top')}
+            onClick={() => handleBack("#top")}
           >
             ← Back to Home
           </button>
 
           <div className="tt-subpage-tabs">
-            {standaloneTabs.map((item) => (
-              <button
-                key={item.slug}
-                type="button"
-                className={`tt-subpage-tab${
-                  item.slug === currentSlug ? ' is-active' : ''
-                }`}
-                onClick={() => handleSelect(item.slug)}
-              >
-                {item.title}
-              </button>
-            ))}
+            {topTabs.map((item) => {
+              const isTabActive =
+                item.slug === currentSlug ||
+                (item.slug === "smart-city" && isSmartCitySection);
+
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  className={`tt-subpage-tab${isTabActive ? " is-active" : ""}`}
+                  onClick={() => handleSelect(item.slug)}
+                >
+                  {item.title}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Sub-tabs shown when inside Smart City solutions (Parking, Monitoring, Pole, Waste) */}
-        {isSmartCityChild && smartCityChildren.length > 0 && (
+        {isSmartCitySection && smartCitySubTabs.length > 0 && (
           <div className="tt-subpage-subtabs">
-            {smartCityChildren.map((child) => (
+            {smartCitySubTabs.map((tab) => (
               <button
-                key={child.slug}
+                key={tab.slug}
                 type="button"
                 className={`tt-subpage-subtab${
-                  child.slug === currentSlug ? ' is-active' : ''
+                  tab.slug === currentSlug ? " is-active" : ""
                 }`}
-                onClick={() => handleSelect(child.slug)}
+                onClick={() => handleSelect(tab.slug)}
               >
-                {child.title}
+                {tab.title}
               </button>
             ))}
           </div>
         )}
 
-        {/* 1. Dedicated Smart Infrastructure (SHM) Full Page */}
         {isSmartInfra ? (
           <article className="tt-subpage-card tt-shm-page">
             <header className="tt-shm-hero">
               <h1 className="tt-shm-center-title">
-                {shm.heading || 'Smart Infrastructure'}
+                {shm.heading || "Smart Infrastructure"}
               </h1>
               <figure className="tt-shm-hero-figure">
                 {shm.heroImage && (
                   <img
                     src={shm.heroImage}
-                    alt={shm.heading || 'Smart Infrastructure'}
+                    alt={shm.heading || "Smart Infrastructure"}
                     className="tt-shm-hero-img"
                   />
                 )}
@@ -179,7 +194,7 @@ export default function SmartSolutionPage({
                 <div className="tt-shm-split-media">
                   <img
                     src={shm.introImage}
-                    alt={shm.introTitle || 'Structural Health Monitoring'}
+                    alt={shm.introTitle || "Structural Health Monitoring"}
                     className="tt-shm-side-img"
                   />
                 </div>
@@ -189,7 +204,7 @@ export default function SmartSolutionPage({
             {Array.isArray(shm.benefits) && shm.benefits.length > 0 && (
               <section className="tt-shm-section">
                 <h2 className="tt-shm-section-title">
-                  {shm.benefitsHeading || 'POWERFUL BENEFITS OF REAL TIME SHM'}
+                  {shm.benefitsHeading || "POWERFUL BENEFITS OF REAL TIME SHM"}
                 </h2>
                 <div className="tt-shm-benefits-grid">
                   {shm.benefits.map((group) => (
@@ -199,7 +214,7 @@ export default function SmartSolutionPage({
                         {(Array.isArray(group.points) ? group.points : []).map(
                           (pt) => (
                             <li key={pt}>{pt}</li>
-                          )
+                          ),
                         )}
                       </ul>
                     </div>
@@ -231,7 +246,7 @@ export default function SmartSolutionPage({
             {Array.isArray(shm.applications) && shm.applications.length > 0 && (
               <section className="tt-shm-section">
                 <h2 className="tt-shm-section-title">
-                  {shm.applicationsHeading || 'APPLICATIONS'}
+                  {shm.applicationsHeading || "APPLICATIONS"}
                 </h2>
                 <div className="tt-shm-apps-grid">
                   {shm.applications.map((app) => (
@@ -248,20 +263,20 @@ export default function SmartSolutionPage({
 
             <section className="tt-shm-city-monitoring">
               <h2 className="tt-shm-section-title">
-                {shm.cityMonitoringHeading || 'Smart City Monitoring'}
+                {shm.cityMonitoringHeading || "Smart City Monitoring"}
               </h2>
               {shm.cityMonitoringImage && (
                 <div className="tt-shm-center-img-wrap">
                   <img
                     src={shm.cityMonitoringImage}
-                    alt={shm.cityMonitoringHeading || 'Smart City Monitoring'}
+                    alt={shm.cityMonitoringHeading || "Smart City Monitoring"}
                     className="tt-shm-center-img"
                   />
                 </div>
               )}
               {shm.sensorsText && (
                 <p className="tt-shm-sensors-text">
-                  <strong>{shm.sensorsLabel || 'Sensors:'}</strong>{' '}
+                  <strong>{shm.sensorsLabel || "Sensors:"}</strong>{" "}
                   {shm.sensorsText}
                 </p>
               )}
@@ -271,21 +286,20 @@ export default function SmartSolutionPage({
               <button
                 type="button"
                 className="tt-btn tt-btn-primary"
-                onClick={() => handleBack('#contact')}
+                onClick={() => handleBack("#contact", selectedServiceName)}
               >
                 Request Consultation
               </button>
               <button
                 type="button"
                 className="tt-btn tt-btn-ghost"
-                onClick={() => handleBack('#top')}
+                onClick={() => handleBack("#top")}
               >
                 Return to Overview
               </button>
             </div>
           </article>
         ) : (
-          /* 2. Full Rich Page for Every Other Smart Solution Value */
           <article className="tt-subpage-card tt-shm-page">
             <header className="tt-shm-hero">
               <h1 className="tt-shm-center-title">
@@ -326,7 +340,7 @@ export default function SmartSolutionPage({
               {introGallery.length > 0 && (
                 <div
                   className={`tt-shm-split-media${
-                    introGallery.length > 1 ? ' tt-shm-split-media--dual' : ''
+                    introGallery.length > 1 ? " tt-shm-split-media--dual" : ""
                   }`}
                 >
                   {introGallery.map((imgSrc, idx) => (
@@ -343,17 +357,20 @@ export default function SmartSolutionPage({
 
             {Array.isArray(detail.pillars) && detail.pillars.length > 0 && (
               <section className="tt-shm-section">
-                <h2 className="tt-shm-section-title">{detail.pillarsHeading}</h2>
+                <h2 className="tt-shm-section-title">
+                  {detail.pillarsHeading}
+                </h2>
                 <div className="tt-shm-benefits-grid">
                   {detail.pillars.map((pillar) => (
                     <div key={pillar.title} className="tt-shm-benefit-card">
                       <h3>{pillar.title}</h3>
                       <ul>
-                        {(Array.isArray(pillar.points) ? pillar.points : []).map(
-                          (pt) => (
-                            <li key={pt}>{pt}</li>
-                          )
-                        )}
+                        {(Array.isArray(pillar.points)
+                          ? pillar.points
+                          : []
+                        ).map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
                       </ul>
                     </div>
                   ))}
@@ -363,7 +380,9 @@ export default function SmartSolutionPage({
 
             {Array.isArray(detail.modules) && detail.modules.length > 0 && (
               <section className="tt-shm-section">
-                <h2 className="tt-shm-section-title">{detail.modulesHeading}</h2>
+                <h2 className="tt-shm-section-title">
+                  {detail.modulesHeading}
+                </h2>
                 <div className="tt-shm-apps-grid">
                   {detail.modules.map((mod) => (
                     <div key={mod.title} className="tt-shm-app-card">
@@ -390,7 +409,7 @@ export default function SmartSolutionPage({
               )}
               {detail.centerNoteText && (
                 <p className="tt-shm-sensors-text">
-                  <strong>{detail.centerNoteLabel || 'Overview:'}</strong>{' '}
+                  <strong>{detail.centerNoteLabel || "Overview:"}</strong>{" "}
                   {detail.centerNoteText}
                 </p>
               )}
@@ -400,14 +419,14 @@ export default function SmartSolutionPage({
               <button
                 type="button"
                 className="tt-btn tt-btn-primary"
-                onClick={() => handleBack('#contact')}
+                onClick={() => handleBack("#contact", selectedServiceName)}
               >
                 Request Consultation
               </button>
               <button
                 type="button"
                 className="tt-btn tt-btn-ghost"
-                onClick={() => handleBack('#top')}
+                onClick={() => handleBack("#top")}
               >
                 Return to Overview
               </button>
