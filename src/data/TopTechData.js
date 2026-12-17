@@ -1,7 +1,7 @@
-import infraSlideImg from "../assets/smart-infra-images/smartinfra1001.jpg";
-import monitoringSlideImg from "../assets/smart-monitor-images/smartmonitoring1001.jpg";
-import lightingSlideImg from "../assets/smart-light-images/smartlight1001.jpg";
-import citySlideImg from "../assets/smartcity1001.jpg";
+import infraSlideImg from "../assets/smart-infra-images/smartinfra1001.png";
+import monitoringSlideImg from "../assets/smart-monitor-images/smart-monitoring-hero.png";
+import lightingSlideImg from "../assets/smart-light-images/smart-light-hero.png";
+import citySlideImg from "../assets/smart-city-hero.png";
 import topTechLogo from "../assets/logos/topTechLogo.png";
 import isoCertImg from "../assets/iso_certificates.jpg";
 import cscLicenseImg from "../assets/iot_license.jpg";
@@ -74,14 +74,14 @@ export const SLIDESHOW_DATA = [
     tag: "01 • SMART INFRASTRUCTURE",
     title: "Resilient Smart Infrastructure for KSA",
     subtitle:
-      "High-availability enterprise networks, cloud-ready data layers, and scalable digital foundations across Riyadh and the Kingdom.",
+      "Advanced smart city solutions, SHM, SCADA, facility management, smart street lighting, LED manufacturing, and IoT-powered infrastructure delivering intelligent, connected, and sustainable solutions across Saudi Arabia",
     image: infraSlideImg,
     ctaText: "Explore Infrastructure",
     ctaHref: "#services",
     highlights: [
-      "Hybrid & KSA Cloud Ready",
-      "99.99% Uptime Architecture",
-      "Vision 2030 Aligned",
+      "Smart City & IoT Solutions",
+      "SHM, SCADA & Facility Management",
+      "Smart Street Lighting & LED Manufacturing",
     ],
   },
   {
@@ -89,24 +89,24 @@ export const SLIDESHOW_DATA = [
     tag: "02 • SMART MONITORING",
     title: "Real-Time Command & Smart Monitoring",
     subtitle:
-      "Continuous telemetry, proactive anomaly detection, and 24/7 operations oversight that keep mission-critical systems running smoothly.",
+      "Real-time smart monitoring, continuous data tracking, intelligent fault detection, and 24/7 system oversight to ensure reliable and efficient operations.",
     image: monitoringSlideImg,
     ctaText: "View Smart Solutions",
     ctaHref: "#why-us",
     highlights: [
-      "24/7 Live Telemetry",
-      "Proactive Alerting",
-      "Zero-Trust Oversight",
+      "24/7 Smart Monitoring",
+      "Real-Time Fault Detection",
+      "Intelligent System Alerts",
     ],
   },
   {
     id: "smart-lighting",
-    tag: "03 • SMART LIGHTING",
+    tag: "03 • SMART STREET LIGHTING",
     title: "Intelligent Smart Street Lighting Systems",
     subtitle:
       "Automated dimming, fault diagnostics, and energy optimization engineered for modern avenues, districts, and urban corridors.",
     image: lightingSlideImg,
-    ctaText: "Discover Smart Lighting",
+    ctaText: "Discover Smart Street Lighting",
     ctaHref: "#services",
     highlights: [
       "Automated Status & Faults",
@@ -260,7 +260,7 @@ export const SERVICES_DATA = [
     description:
       "TOP.TECH  Smart City Platform is a high-reliability software suite providing centralized control, graphical data visualization, and decision-support reporting. Communicating with field sensors and measurement devices over wired and wireless networks, the platform unifies city infrastructure",
     points: [
-      "smart lighting, environmental sensing, traffic, police, and municipal administration.",
+      "smart Street lighting, environmental sensing, traffic, police, and municipal administration.",
       " one scalable cloud-connected ecosystem aligned",
       "with international sustainability standards (supporting 6 UN Sustainable Development Goals)",
     ],
@@ -307,7 +307,7 @@ export const SERVICES_DATA = [
   {
     id: "software",
     code: "05",
-    title: "SCADA SYSTEM",
+    title: "SCADA SYSTEMS",
     image: scadaSystemImg,
     description:
       "Our wireless and wired SCADA systems provide centralized real-time monitoring and remote control across petrochemical plants, oil and gas pipelines, water and flood-drainage networks, reservoirs, food manufacturing, and electrical power grids",
@@ -380,19 +380,21 @@ export const lifecycleSteps = [
       "Operator Training",
     ],
   },
+
   {
     step: "05",
     badge: "Long-Term Reliability",
-    title: "10-Year Ongoing System Support",
+    title: "Long-Term System Reliability & Support",
     description:
-      "24/7 support model aligned with system service life, including guaranteed spare parts for at least 10 years, software maintenance tools, 24/7 remote monitoring, plug-and-play modular hardware, standard warranties up to 5 years (up to 10 years for franchise/concession contracts), full documentation in software and local languages, and technical knowledge transfer.",
+      "Reliable long-term system support with guaranteed spare parts availability for at least 10 years, software maintenance tools, 24/7 remote monitoring, plug-and-play modular hardware, standard warranties of up to 5 years (up to 10 years for franchise/concession contracts), complete documentation in software and local languages, and technical knowledge transfer.",
     highlights: [
       "24/7 Remote Monitoring",
-      "10-Yr Spare Parts Guarantee",
-      "Up to 5–10 Yr Warranty",
+      "10-Year Spare Parts Guarantee",
+      "Up to 5-Year Standard Warranty",
     ],
   },
 ];
+
 export const ABOUT_US_DATA = {
   eyebrow: "ABOUT US",
   heading: "About Us",
@@ -402,14 +404,17 @@ export const ABOUT_US_DATA = {
   cscTitle: "CSC / IoT License",
   cscCaption:
     "Certified and licensed smart infrastructure and IoT capability in Saudi Arabia.",
+
   paragraphs: [
-    "Since 2010,  TOP.TECH has been working on technical engineering development covering both electronic circuits and software—at competitive prices for smart electronic solutions in energy, control, and communications, backed by local manufacturing. We receive our clients ideas and requirements to develop flexible solutions that support their creativity and excellence.",
-    "One of our primary goals is delivering innovative electronic products and solutions grounded in client requirements, aspirations, and needs, complying with international standards while maintaining outstanding performance. By executing all project phases in-house through a specialized engineering and technical team—from initial idea and design through manufacturing, integration, and execution—we ensure efficiency in both time and cost while keeping pace with technological advancement",
-    "Our quality management system is certified to ISO 9001:2015 – ISO 14001:2015-ISO 45001:2018. We are a single-source provider of development and integration services. We operate our own facilities to do all activities from the design stage to execution. The benefit of carrying out all decisive stages of each project in-house is that we can guarantee our customers a development process that is both time and cost-efficient.",
-    "It also enables us to stay abreast of technological progress, thus substantiating the claim that TOP.TECH is a full-service provider offering top quality, expertise, experience, and an intimate understanding of industry requirements.",
-    "TOP.TECH provides smart solutions suitable for  Smart Cities Platform, Smart Lighting Systems, Smart Transportation Systems(ITS), Control Centers (CCC), SCADA Systems, Structural & Facility Health Monitoring (SAMS)",
-    "We are pleased if you contact us or view our website for details of our capabilities, which we put at your services as a national capability that has proven itself with technical solutions by projects with local customers.",
+    "TOP.TECH has been operating since 1999 in the field of technical engineering development, specializing in electronic circuits and software, and providing smart electronic solutions in the fields of energy, control, and communications.",
+
+    "The company's philosophy is based on developing technological solutions that address actual customer needs, leveraging engineering expertise, research and development, and systems integration to deliver practical, implementable, and operational solutions.",
+
+    "Our  management system are certified to ISO 9001:2015 – ISO 14001:2015-ISO 45001:2018.",
+
+    "The company also supports the local development, manufacturing, and assembly of electronic solutions and systems according to the requirements and scope of each project, while working to utilize modern technologies to meet market and customer needs.",
   ],
+
   pillars: [
     {
       title: "VISION",
@@ -421,7 +426,6 @@ export const ABOUT_US_DATA = {
       description:
         "To successfully implement smart solutions and services for our clients and partners through effective planning and implementation",
     },
-
     {
       title: "VALUES",
       items: [
@@ -433,13 +437,16 @@ export const ABOUT_US_DATA = {
       ],
     },
   ],
+
   expertsTitle: "The Experts in Smart Solutions and Management",
+
   metrics: [
-    { value: "10+", label: "Years of Experience" },
+    { value: "25+", label: "Years of Field Experience" },
     { value: "100%", label: "Customer Satisfaction" },
     { value: "100,000+", label: "Sensors Automated" },
   ],
 };
+
 export const CLIENTS_DATA = [
   { id: "c1", name: "Client 01", image: client1Img },
   { id: "c2", name: "Client 02", image: client2Img },
@@ -461,7 +468,7 @@ export const PARTNERS_DATA = [
 export const LED_SCREEN_PAGES = [
   {
     slug: "indoor-led-video-displaying",
-    title: "Indoor LED Video Displaying",
+    title: "Indoor LED Video Walls",
     tag: "LED SCREEN • INDOOR",
     heroImage: indoorLedHero,
     referenceImages: [
@@ -479,22 +486,18 @@ export const LED_SCREEN_PAGES = [
       "Flicker-Free 4K Video Playback",
       "24/7 Continuous Enterprise Duty",
     ],
+
     specs: [
-      {
-        label: "Application",
-        value: "Corporate Lobbies, Retail, Auditoriums & Halls",
-      },
-      { label: "Display Tech", value: "Fine-Pitch Indoor SMD / GOB LED" },
-      {
-        label: "Refresh Rate",
-        value: "High-frequency flicker-free broadcast grade",
-      },
-      { label: "Control", value: "Centralized CMS & Live Video Input" },
+      { label: "Pixel Pitch", value: "P1.2 – P2.5" },
+      { label: "Brightness", value: "600–1,200 nits" },
+      { label: "IP Rating", value: "IP20 – IP30" },
+      { label: "Refresh Rate", value: "3,840 Hz" },
+      { label: "Display Technology", value: "SMD / COB LED" },
     ],
   },
   {
     slug: "outdoor-led-video-displaying",
-    title: "Outdoor LED Video Displaying",
+    title: "Outdoor LED Video Walls",
     tag: "LED SCREEN • OUTDOOR",
     heroImage: outdoorLedHero,
     referenceImages: [
@@ -531,17 +534,28 @@ export const LED_SCREEN_PAGES = [
 
     specs: [
       {
-        label: "Application",
-        value: "Building Facades, Commercial Plazas & Highways",
-      },
-      { label: "Display Tech", value: "High-Brightness Outdoor LED Modules" },
-      {
-        label: "Climate Rating",
-        value: "Engineered for high KSA ambient temperatures",
+        label: "Energy Efficiency",
+        value: "Energy-Saving Common Cathode Technology",
       },
       {
-        label: "Management",
-        value: "Cloud / Local Network Content Controller",
+        label: "Protection",
+        value: "IP6X Protection",
+      },
+      {
+        label: "Cabinet Design",
+        value: "All-Aluminium Unit Design",
+      },
+      {
+        label: "Temperature Resistance",
+        value: "Withstands Temperatures up to 70°C",
+      },
+      {
+        label: "Refresh Rate",
+        value: "High Refresh Rate",
+      },
+      {
+        label: "Brightness",
+        value: "Up to 10,000 Nits",
       },
     ],
   },
@@ -566,22 +580,31 @@ export const LED_SCREEN_PAGES = [
     ],
     description:
       "Certified LED dynamic message signs designed for highways, expressways, tunnels, bridges, urban roads, and transportation networks. Displays real-time traffic information, road conditions, speed limits, lane control instructions, incident alerts, safety warnings, diversion routes, and multilingual messages. Integrated with Intelligent Transportation Systems (ITS) platforms, traffic management centers, sensors, and control systems to support real-time traffic monitoring, improve road safety, optimize traffic flow, and enhance driver awareness.",
+
     specs: [
       {
         label: "Application",
-        value: "Highways, Tunnels, Urban Corridors & Toll Gates",
+        value: "Highways, Expressways, Tunnels & Urban Roads",
       },
       {
-        label: "Compliance",
-        value: "ITS & Municipal Traffic Safety Standards",
+        label: "Display Technology",
+        value: "LED-Based Dynamic Message Display System",
+      },
+      {
+        label: "Information Display",
+        value: "Real-Time Traffic Updates, Safety Alerts & Road Messages",
       },
       {
         label: "Visibility",
-        value: "Wide viewing angle with anti-glare louvers",
+        value: "High-Brightness Display with Wide Viewing Angle",
       },
       {
         label: "Integration",
-        value: "Traffic Management Center (TMC) & Sensors",
+        value: "Traffic Management Center (TMC) & ITS Platforms",
+      },
+      {
+        label: "Control System",
+        value: "Remote Monitoring & Centralized Content Management",
       },
     ],
   },
@@ -606,19 +629,27 @@ export const LED_SCREEN_PAGES = [
     ],
     description:
       "Certified electronic scoreboards and giant screens for international/club stadiums, Olympic venues, motorsport/equestrian/cycling tracks, indoor arenas, and aquatic centers. Displays live scores, player names, lane numbers, multilingual text, and match clocks; swimming systems integrate starting horns, starting blocks, and touchpads certified by international sports federations",
+
     specs: [
       {
         label: "Application",
-        value: "Stadiums, Indoor Arenas & Sports Complexes",
+        value: "Stadiums, Sports Arenas & Outdoor Venues",
       },
-      { label: "Frame Rate", value: "Broadcast-ready zero-scanline capture" },
       {
-        label: "Safety Design",
-        value: "Soft louver mask & impact-safe top cushion",
+        label: "Display Technology",
+        value: "High-Resolution LED Display Technology",
+      },
+      {
+        label: "Visual Performance",
+        value: "High Brightness, Clear Images & Smooth Motion",
+      },
+      {
+        label: "Display Content",
+        value: "Live Video, Graphics, Text & Digital Content",
       },
       {
         label: "Control System",
-        value: "Live Scoring, Replay & Sponsor Playlist",
+        value: "Centralized Content Management & Remote Control",
       },
     ],
   },

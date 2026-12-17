@@ -2,6 +2,18 @@ import React, { useEffect, useRef, useState } from "react";
 import { SMART_SOLUTION_PAGES } from "../data/TopTechData";
 import "../styles/smartSolution.css";
 
+const MOBILE_QUERY = "(max-width: 960px)";
+
+function getIsMobileViewport() {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return false;
+  }
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
 export default function SmartSolutionDropdown({
   activeSlug,
   onSelectPage,
@@ -9,9 +21,26 @@ export default function SmartSolutionDropdown({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [openSubSlug, setOpenSubSlug] = useState(null);
+  const [isMobile, setIsMobile] = useState(getIsMobileViewport);
   const wrapRef = useRef(null);
 
   const pages = Array.isArray(SMART_SOLUTION_PAGES) ? SMART_SOLUTION_PAGES : [];
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return undefined;
+    }
+
+    const mediaQuery = window.matchMedia(MOBILE_QUERY);
+    const updateViewport = () => setIsMobile(mediaQuery.matches);
+
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
@@ -28,10 +57,10 @@ export default function SmartSolutionDropdown({
       }
     };
 
-    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("pointerdown", handleOutsideClick);
     document.addEventListener("keydown", handleEsc);
     return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("pointerdown", handleOutsideClick);
       document.removeEventListener("keydown", handleEsc);
     };
   }, []);
@@ -57,7 +86,11 @@ export default function SmartSolutionDropdown({
     <div
       className="tt-dd-wrap"
       ref={wrapRef}
-      onMouseLeave={() => setOpenSubSlug(null)}
+      onMouseLeave={() => {
+        if (!isMobile) {
+          setOpenSubSlug(null);
+        }
+      }}
     >
       <button
         type="button"
@@ -66,11 +99,17 @@ export default function SmartSolutionDropdown({
         className={`tt-dd-trigger${
           isOpen || isAnySmartSolutionActive ? " is-active" : ""
         }`}
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          setIsOpen((prev) => {
+            const next = !prev;
+            if (!next) setOpenSubSlug(null);
+            return next;
+          });
+        }}
       >
         <span>Smart Solutions</span>
         <span className="tt-dd-caret" aria-hidden="true">
-          ▾
+          {isOpen ? "▴" : "▾"}
         </span>
       </button>
 
@@ -88,8 +127,9 @@ export default function SmartSolutionDropdown({
             return (
               <div
                 key={item.slug}
-                className="tt-dd-row"
+                className={`tt-dd-row${isSubOpen ? " is-sub-open" : ""}`}
                 onMouseEnter={() => {
+                  if (isMobile) return;
                   if (hasChildren) {
                     setOpenSubSlug(item.slug);
                   } else {
@@ -100,10 +140,12 @@ export default function SmartSolutionDropdown({
                 <button
                   type="button"
                   role="menuitem"
+                  aria-expanded={hasChildren ? isSubOpen : undefined}
                   className={`tt-dd-item${
                     isItemActive || isSubOpen ? " is-selected" : ""
                   }`}
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     if (hasChildren) {
                       setOpenSubSlug((prev) =>
                         prev === item.slug ? null : item.slug,
@@ -117,7 +159,7 @@ export default function SmartSolutionDropdown({
                     <strong>{item.title}</strong>
                     {hasChildren && (
                       <span className="tt-dd-arrow" aria-hidden="true">
-                        ›
+                        {isMobile ? (isSubOpen ? "▾" : "›") : "›"}
                       </span>
                     )}
                   </div>
@@ -138,7 +180,10 @@ export default function SmartSolutionDropdown({
                       className={`tt-dd-item${
                         activeSlug === item.slug ? " is-selected" : ""
                       }`}
-                      onClick={() => handleChoose(item.slug)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleChoose(item.slug);
+                      }}
                     >
                       <div className="tt-dd-item-top">
                         <strong>All {item.title}</strong>
@@ -153,7 +198,10 @@ export default function SmartSolutionDropdown({
                         className={`tt-dd-item${
                           activeSlug === child.slug ? " is-selected" : ""
                         }`}
-                        onClick={() => handleChoose(child.slug)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleChoose(child.slug);
+                        }}
                       >
                         <div className="tt-dd-item-top">
                           <strong>{child.title}</strong>

@@ -6,23 +6,40 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   background: #ffffff;
   color: #0f172a;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
 }
 
 .tt-page {
+  max-width: 100%;
   min-height: 100vh;
   padding-top: 74px;
   background: #ffffff;
   color: #0f172a;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .tt-container {
@@ -186,7 +203,10 @@ body {
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
 .tt-btn:hover {
@@ -281,7 +301,9 @@ body {
   background-repeat: no-repeat;
   opacity: 0;
   transform: scale(1.05);
-  transition: opacity 0.8s ease, transform 5s ease-out;
+  transition:
+    opacity 0.8s ease,
+    transform 5s ease-out;
 }
 
 .tt-slide-card-bg.is-active {
@@ -378,7 +400,11 @@ body {
   -webkit-text-fill-color: #0f172a;
   cursor: pointer;
   text-align: left;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .tt-thumb-btn:hover {
@@ -426,7 +452,10 @@ body {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .tt-arrow-btn:hover {
@@ -463,7 +492,9 @@ body {
   border: none;
   background: #cbd5e1;
   cursor: pointer;
-  transition: width 0.25s ease, background 0.25s ease;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
 }
 
 .tt-dot-btn.is-active {
@@ -532,7 +563,9 @@ body {
   border: 1px solid rgba(148, 163, 184, 0.25);
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .tt-service-card:hover {
@@ -576,14 +609,20 @@ body {
 }
 
 @keyframes tt-card-shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
 }
-/*key of lifecycle section*/
+
 /* =========================================================
    LIFECYCLE SUPPORT TIMELINE (ALTERNATING RHYTHM)
-   1st: Dark Navy | 2nd & 4th: White | 3rd & 5th: Bright Blue
    ========================================================= */
 
 .lifecycle-section {
@@ -631,6 +670,7 @@ body {
 .lifecycle-timeline {
   display: flex;
   flex-direction: column;
+  gap: 0;
 }
 
 .lifecycle-step {
@@ -671,7 +711,10 @@ body {
   border-radius: 16px;
   padding: 24px 28px;
   margin-bottom: 24px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .lifecycle-card:hover {
@@ -725,7 +768,6 @@ body {
   border-radius: 999px;
 }
 
-/* --- 1st, 3rd & 5th Boxes: Dark Blue with White Text --- */
 .lifecycle-step:nth-child(odd) .lifecycle-number {
   background: #091e3a;
   box-shadow: 0 8px 20px rgba(9, 30, 58, 0.28);
@@ -761,7 +803,6 @@ body {
   color: #f8fafc;
 }
 
-/* --- 2nd & 4th Boxes: White with Black Text --- */
 .lifecycle-step:nth-child(even) .lifecycle-number {
   background: #0f172a;
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
@@ -796,120 +837,7 @@ body {
   border: 1px solid #cbd5e1;
   color: #000000;
 }
-/* Vertical Connected Lifecycle Flow */
-.lifecycle-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
 
-.lifecycle-step {
-  display: flex;
-  align-items: stretch;
-  gap: 24px;
-}
-
-.lifecycle-marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.lifecycle-number {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #0d6efd, #0a58ca);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
-  z-index: 1;
-}
-
-.lifecycle-line {
-  width: 2px;
-  flex-grow: 1;
-  background: linear-gradient(180deg, #0d6efd 0%, #cbd5e1 100%);
-  margin: 6px 0;
-}
-
-.lifecycle-card {
-  flex: 1;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 24px 28px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.lifecycle-card:hover {
-  transform: translateY(-3px);
-  border-color: #93c5fd;
-  box-shadow: 0 12px 28px rgba(13, 110, 253, 0.1);
-}
-
-.lifecycle-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.lifecycle-badge {
-  font-size: 12px;
-  font-weight: 600;
-  color: #0369a1;
-  background: #e0f2fe;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-.lifecycle-stage {
-  font-size: 12px;
-  font-weight: 600;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-}
-
-.lifecycle-card-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 10px;
-}
-
-.lifecycle-card-desc {
-  font-size: 0.96rem;
-  color: #334155;
-  line-height: 1.65;
-  margin: 0 0 16px;
-}
-
-.lifecycle-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.lifecycle-tag {
-  font-size: 12px;
-  font-weight: 500;
-  color: #1e293b;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-/* Mobile Responsive */
 @media (max-width: 640px) {
   .lifecycle-step {
     gap: 14px;
@@ -923,7 +851,8 @@ body {
     padding: 18px 20px;
   }
 }
-/* About Us: Heading Centered Only, Paragraphs Left-Aligned */
+
+/* About Us */
 .tt-about-header {
   text-align: center;
   margin-bottom: 2.5rem;
@@ -1393,45 +1322,208 @@ body {
 @media (max-width: 960px) {
   .tt-mobile-toggle {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tt-nav-actions .tt-btn-sm {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .tt-nav-links {
     display: none;
   }
 
+  /* 74px header-க்கு கீழே முழு உயர Drawer */
   .tt-nav-links.is-open {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.35rem;
+    gap: 0.4rem;
     position: fixed;
     top: 74px;
-    left: 1rem;
-    right: 1rem;
-    max-height: calc(100vh - 90px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: calc(100dvh - 74px);
+    max-height: calc(100dvh - 74px);
     overflow-y: auto;
-    padding: 0.85rem;
-    border-radius: 14px;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 1rem 1.25rem 2rem;
+    border-radius: 0;
     background: #071426;
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-top: 1px solid rgba(56, 189, 248, 0.35);
     box-shadow: 0 18px 40px rgba(2, 6, 23, 0.75);
+    box-sizing: border-box;
+    white-space: normal;
     z-index: 2000;
   }
 
+  .tt-nav-links.is-open,
+  .tt-nav-links.is-open * {
+    box-sizing: border-box;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+
+  /* மேல் நிலை links: குறைந்தபட்சம் 44px உயரம் */
   .tt-nav-links.is-open > a {
-    display: block;
-    padding: 0.65rem 0.8rem;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    height: auto;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    font-size: 1rem;
   }
 
   .tt-nav-links.is-open > a:hover {
     background: rgba(56, 189, 248, 0.12);
   }
 
+  /* Accordion பிரிவுகள் (SmartSolutionDropdown / LedScreenDropdown) */
+  .tt-nav-links.is-open > div {
+    width: 100%;
+    border-radius: 10px;
+    background: rgba(15, 35, 66, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+  }
+
+  /* Accordion toggle buttons: குறைந்தபட்சம் 44px உயரம் */
+  .tt-nav-links.is-open button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .tt-nav-links.is-open > div > button:hover {
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  /* திறந்த Accordion உள்ளே உள்ள submenus */
+  .tt-nav-links.is-open > div > div,
+  .tt-nav-links.is-open ul,
+  .tt-nav-links.is-open [class*="dropdown"],
+  .tt-nav-links.is-open [class*="submenu"],
+  .tt-nav-links.is-open [class*="menu"],
+  .tt-nav-links.is-open [class*="panel"],
+  .tt-nav-links.is-open [class*="list"] {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0.25rem 0.5rem 0.6rem 1rem !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  /* Submenu links மற்றும் buttons: குறைந்தபட்சம் 44px உயரம் */
+  .tt-nav-links.is-open > div a,
+  .tt-nav-links.is-open > div button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  .tt-nav-links.is-open > div a:hover,
+  .tt-nav-links.is-open > div button:hover {
+    background: rgba(56, 189, 248, 0.14);
+  }
+
   .tt-slide-thumbnails {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .tt-nav-links.is-open > div,
+  .tt-nav-links.is-open > div > div,
+  .tt-nav-links.is-open > div > div > div,
+  .tt-nav-links.is-open ul,
+  .tt-nav-links.is-open [class*="dropdown"],
+  .tt-nav-links.is-open [class*="submenu"],
+  .tt-nav-links.is-open [class*="menu"],
+  .tt-nav-links.is-open [class*="panel"],
+  .tt-nav-links.is-open [class*="list"] {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
 
+  .tt-nav-links.is-open a,
+  .tt-nav-links.is-open button {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100% !important;
+    min-height: 44px;
+    height: auto !important;
+    padding: 0.7rem 0.9rem;
+    white-space: normal !important;
+    text-align: left;
+  }
+  @media (max-width: 960px) {
+    .tt-nav-links.is-open .tt-dd-wrap,
+    .tt-nav-links.is-open .tt-dd-menu,
+    .tt-nav-links.is-open .tt-dd-row,
+    .tt-nav-links.is-open .tt-dd-submenu {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .tt-nav-links.is-open .tt-dd-submenu {
+      padding-left: 0.75rem !important;
+    }
+
+    .tt-nav-links.is-open .tt-dd-trigger,
+    .tt-nav-links.is-open .tt-dd-item {
+      min-height: 44px;
+      height: auto !important;
+      width: 100% !important;
+    }
+  }
   .tt-services-grid,
   .tt-about-feature-grid,
   .tt-about-csc-grid,

@@ -25,7 +25,7 @@ const SERVICE_LOOKUP = {
   "smart waste management": "Smart Waste Management",
   "smart infrastructure": "Smart Infrastructure",
   "smart street lighting": "Smart Street Lighting",
-  "smart stadium": "Smart Stadium",
+  "smart stadiums": "Smart Stadiums",
   "indoor led screen": "Indoor LED Screen",
   "outdoor led screen": "Outdoor LED Screen",
   "dms display for its": "DMS Display For ITS",
@@ -295,7 +295,7 @@ export default function TopTechLanding({
             )}
             <span className="tt-brand-text">
               <strong>{BRAND?.name || "TOP.TECH"}</strong>
-              <span className="tt-brand-sub">Smart System</span>
+              <span className="tt-brand-sub">Smart Systems</span>
               <small>{BRAND?.domain || ""}</small>
             </span>
           </a>
@@ -508,8 +508,9 @@ export default function TopTechLanding({
                 <span className="tt-eyebrow">CORE CAPABILITIES</span>
                 <h2>End-to-End Technology Solutions</h2>
                 <p>
-                  Modern IT services built to keep your systems fast, secure,
-                  and aligned with Saudi enterprise standards.
+                  Delivering advanced smart city, smart street lighting,
+                  intelligent transportation, and smart infrastructure solutions
+                  powered by IoT, automation, and innovative technologies.
                 </p>
               </div>
 
@@ -839,7 +840,7 @@ export default function TopTechLanding({
                     <strong>Email:</strong> {BRAND?.email}
                   </div>
                   <div>
-                    <strong>Mobile:</strong> {BRAND?.tel}
+                    <strong>Tel:</strong> {BRAND?.tel}
                   </div>
                   <div>
                     <strong>Fax:</strong> {BRAND?.fax}
@@ -942,7 +943,7 @@ export default function TopTechLanding({
                         <option value="Smart Street Lighting">
                           Smart Street Lighting
                         </option>
-                        <option value="Smart Stadium">Smart Stadium</option>
+                        <option value="Smart Stadiums">Smart Stadiums</option>
                         <option value="LED Screen">LED Screen</option>
                         <option value="Indoor LED Screen">
                           Indoor LED Screen
