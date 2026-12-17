@@ -211,7 +211,38 @@ export default function TopTechLanding({
       }
     });
   };
+  const SLIDE_SLUG_MAP = {
+    "smart-lighting": "smart-street-lighting",
+  };
 
+  const handleSlideCtaClick = (e, rawHref = "") => {
+    if (!rawHref) return;
+
+    e.preventDefault();
+    setMobileMenuOpen(false);
+
+    // Hash link (#services, #contact, #why-us) -> handleBackHome through smooth scroll + navigate
+    if (rawHref === "#contact" || rawHref === "/contact") {
+      handleBackHome(rawHref);
+      return;
+    }
+
+    // Internal path (/solutions/..., /led-screen/..., /services, /contact, etc.)
+    const cleanPath = rawHref.startsWith("/") ? rawHref : `/${rawHref}`;
+    const segments = cleanPath.split("/").filter(Boolean);
+    const lastSegment = segments[segments.length - 1];
+
+    // Slug mismatch இருந்தா மட்டும் மாத்தும் (உதா: smart-lighting -> smart-street-lighting)
+    if (lastSegment && SLIDE_SLUG_MAP[lastSegment]) {
+      segments[segments.length - 1] = SLIDE_SLUG_MAP[lastSegment];
+      navigate(`/${segments.join("/")}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    navigate(cleanPath);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const handlePrevSlide = () => {
     if (!SLIDESHOW_DATA?.length) return;
     setActiveSlide((prev) =>
@@ -430,10 +461,20 @@ export default function TopTechLanding({
                       <a
                         href={currentSlide.ctaHref || "#services"}
                         className="tt-btn tt-btn-primary"
+                        onClick={(e) =>
+                          handleSlideCtaClick(
+                            e,
+                            currentSlide.ctaHref || "#services",
+                          )
+                        }
                       >
                         {currentSlide.ctaText || "Explore"}
                       </a>
-                      <a href="#contact" className="tt-btn tt-btn-slide-ghost">
+                      <a
+                        href="#contact"
+                        className="tt-btn tt-btn-slide-ghost"
+                        onClick={(e) => handleSlideCtaClick(e, "#contact")}
+                      >
                         Request Consultation
                       </a>
                     </div>

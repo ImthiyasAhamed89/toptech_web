@@ -13,7 +13,11 @@ export default function SmartSolutionPage({
   onNavigate,
 }) {
   const pages = Array.isArray(SMART_SOLUTION_PAGES) ? SMART_SOLUTION_PAGES : [];
-
+  const SLUG_ALIASES = {
+    "smart-street-lighting": "smart-lighting",
+    "smart-lighting": "smart-lighting",
+  };
+  const normalizedSlug = SLUG_ALIASES[slug] || slug;
   const handleSelect = (nextSlug) => {
     if (typeof onSelectPage === "function") {
       onSelectPage(nextSlug);
@@ -51,13 +55,13 @@ export default function SmartSolutionPage({
   let activePage = null;
 
   for (const item of pages) {
-    if (item.slug === slug) {
+    if (item.slug === normalizedSlug) {
       parentPage = item;
       activePage = item;
       break;
     }
     if (Array.isArray(item.children)) {
-      const childMatch = item.children.find((c) => c.slug === slug);
+      const childMatch = item.children.find((c) => c.slug === normalizedSlug);
       if (childMatch) {
         parentPage = item;
         activePage = childMatch;
@@ -71,7 +75,8 @@ export default function SmartSolutionPage({
     activePage = smartCityGroup || topTabs[0] || pages[0];
   }
 
-  const currentSlug = activePage?.slug || slug || "smart-city";
+  const currentSlug =
+    activePage?.slug || normalizedSlug || slug || "smart-city";
   const isSmartCitySection =
     currentSlug === "smart-city" ||
     smartCityChildren.some((c) => c.slug === currentSlug);
