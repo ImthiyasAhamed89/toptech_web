@@ -28,34 +28,34 @@ import partner4Img from "../assets/partner-images/partner-4.jpg";
 import partner5Img from "../assets/partner-images/partner-5.webp";
 import partner6Img from "../assets/partner-images/partner-6.png";
 
-import indoorLedHero from "../assets/led-indoor-images/led-in-Hero.webp";
-import indoorLedRef1 from "../assets/led-indoor-images/led-in-ref1.jpg";
+import indoorLedHero from "../assets/led-indoor-images/indoor-ref2.jpg";
+import indoorLedRef1 from "../assets/led-indoor-images/indoor-ref.jpg";
 import indoorLedRef2 from "../assets/led-indoor-images/led-in-ref2.jpg";
 import indoorLedRef3 from "../assets/led-indoor-images/led-in-ref3.jpg";
-import indoorLedRef4 from "../assets/led-indoor-images/led-in-ref4.jpg";
+import indoorLedRef4 from "../assets/led-indoor-images/indoor-ref3.jpeg";
 
-import outdoorLedHero from "../assets/led-outdoor-images/ledHero.webp";
+import outdoorLedHero from "../assets/led-outdoor-images/outdoor-ref3.jpg";
 import outdoorLedRef1 from "../assets/led-outdoor-images/led-out-ref1.webp";
-import outdoorLedRef0 from "../assets/led-outdoor-images/led-out-ref0.png";
+import outdoorLedRef0 from "../assets/led-outdoor-images/outdoor-ref0.webp";
 import outdoorLedRef3 from "../assets/led-outdoor-images/led-out-ref3.webp";
 import outdoorLedRef4 from "../assets/led-outdoor-images/led-out-ref4.webp";
 import outdoorLedRef5 from "../assets/led-outdoor-images/led-out-ref5.jpg";
-import outdoorLedRef6 from "../assets/led-outdoor-images/led-out-ref6.webp";
+import outdoorLedRef6 from "../assets/led-outdoor-images/outdoor-ref2.jpg";
 
-import dmsLedHero from "../assets/dms-images/dms-hero.jpg";
+import dmsLedHero from "../assets/dms-images/dms-hero1.jpg";
 import dmsLedRef1 from "../assets/dms-images/led-dms-ref.jpg";
 import dmsLedRef2 from "../assets/dms-images/led-dms-ref2.jpg";
 import dmsLedRef3 from "../assets/dms-images/dms1.jpg";
-import dmsLedRef4 from "../assets/dms-images/dms-ref.jpg";
-import dmsLedRef5 from "../assets/dms-images/dms-ref2.jpg";
-import dmsLedRef6 from "../assets/dms-images/dms-ref3.png";
+import dmsLedRef4 from "../assets/dms-images/dms-ref8.jpg";
+import dmsLedRef5 from "../assets/dms-images/dms-ref5.jpg";
+import dmsLedRef6 from "../assets/dms-images/dms-ref6.jpg";
 
-import sportsLedHero from "../assets/led-sports-images/led-sports-hero.JPG";
+import sportsLedHero from "../assets/led-sports-images/sports-hero.jpg";
 import sportsLedRef1 from "../assets/led-sports-images/led-sports-ref1.jpg";
 import sportsLedRef2 from "../assets/led-sports-images/led-sports-ref2.webp";
 import sportsLedRef3 from "../assets/led-sports-images/led-sports-ref3.jpg";
-import sportsLedRef4 from "../assets/led-sports-images/led-sports-ref4.jpg";
-import sportsLedRef5 from "../assets/led-sports-images/led-sports-ref5.jpg";
+import sportsLedRef4 from "../assets/led-sports-images/led-sports-ref7.png";
+import sportsLedRef5 from "../assets/led-sports-images/led-sports-ref8.png";
 import sportsLedRef6 from "../assets/led-sports-images/led-sports-ref6.jpeg";
 
 export const BRAND = {
@@ -77,7 +77,7 @@ export const SLIDESHOW_DATA = [
       "Advanced smart city solutions, SHM, SCADA, facility management, smart street lighting, LED manufacturing, and IoT-powered infrastructure delivering intelligent, connected, and sustainable solutions across Saudi Arabia",
     image: infraSlideImg,
     ctaText: "Explore Infrastructure",
-    ctaHref: "#services",
+    ctaHref: "/solutions/smart-infrastructure",
     highlights: [
       "Smart City & IoT Solutions",
       "SHM, SCADA & Facility Management",
@@ -92,7 +92,7 @@ export const SLIDESHOW_DATA = [
       "Real-time smart monitoring, continuous data tracking, intelligent fault detection, and 24/7 system oversight to ensure reliable and efficient operations.",
     image: monitoringSlideImg,
     ctaText: "View Smart Solutions",
-    ctaHref: "#why-us",
+    ctaHref: "/solutions/smart-monitoring",
     highlights: [
       "24/7 Smart Monitoring",
       "Real-Time Fault Detection",
@@ -107,7 +107,7 @@ export const SLIDESHOW_DATA = [
       "Automated dimming, fault diagnostics, and energy optimization engineered for modern avenues, districts, and urban corridors.",
     image: lightingSlideImg,
     ctaText: "Discover Smart Street Lighting",
-    ctaHref: "#services",
+    ctaHref: "/solutions/smart-street-lighting",
     highlights: [
       "Automated Status & Faults",
       "Energy Efficiency",
@@ -268,7 +268,7 @@ export const SERVICES_DATA = [
   {
     id: "cybersecurity",
     code: "02",
-    title: "SMART STREET LIGHTNING SYSTEM",
+    title: "SMART STREET LIGHTING SYSTEM",
     image: smartLightServiceImg,
     description:
       "Public street lighting provides a city-wide, 24/7 powered network acting as an urban nervous system. Our City Lighting Management Platform enables remote dimming, scheduling, fault detection, and energy savings across indoor and outdoor lighting infrastructure, while turning street poles into multi-purpose hosts for cameras, environmental sensors, traffic counters, and EV chargers. ",
@@ -565,12 +565,12 @@ export const LED_SCREEN_PAGES = [
     tag: "LED SCREEN • INTELLIGENT TRANSPORT",
     heroImage: dmsLedHero,
     referenceImages: [
-      { src: dmsLedRef1, caption: "Tunnel & Corridor Lane Control Sign" },
-      { src: dmsLedRef2, caption: "Tunnel & Corridor Lane Control Sign" },
-      { src: dmsLedRef3, caption: "Tunnel & Corridor Lane Control Sign" },
-      { src: dmsLedRef4, caption: "Overhead Highway Gantry DMS" },
-      { src: dmsLedRef5, caption: "Tunnel & Corridor Lane Control Sign" },
-      { src: dmsLedRef6, caption: "Tunnel & Corridor Lane Control Sign" },
+      { src: dmsLedRef1, caption: "Municipal Awareness Gantry DMS" },
+      { src: dmsLedRef2, caption: "Nighttime Highway Message Sign" },
+      { src: dmsLedRef3, caption: "Seatbelt & Speed Enforcement Gantry" },
+      { src: dmsLedRef4, caption: "Roadside Cabinet & CCTV Pole" },
+      { src: dmsLedRef5, caption: "Access Gate & Overhead Sensor Gantry" },
+      { src: dmsLedRef6, caption: "Directional Arrow & Warning VMS" },
     ],
     highlights: [
       "Real-Time Traffic & Incident Alerts",
@@ -614,12 +614,15 @@ export const LED_SCREEN_PAGES = [
     tag: "LED SCREEN • STADIUM & ARENA",
     heroImage: sportsLedHero,
     referenceImages: [
-      { src: sportsLedRef1, caption: "Pitch-Side Perimeter LED System" },
-      { src: sportsLedRef2, caption: "Main Stadium Giant Scoreboard" },
-      { src: sportsLedRef3, caption: "Main Stadium Giant Scoreboard" },
-      { src: sportsLedRef4, caption: "Main Stadium Giant Scoreboard" },
-      { src: sportsLedRef5, caption: "Main Stadium Giant Scoreboard" },
-      { src: sportsLedRef6, caption: "Main Stadium Giant Scoreboard" },
+      { src: sportsLedRef1, caption: "Stadium Perimeter LED Display System" },
+      {
+        src: sportsLedRef2,
+        caption: "Stadium Giant Screen & Immersive Display",
+      },
+      { src: sportsLedRef3, caption: "Digital Stadium Scoreboard" },
+      { src: sportsLedRef4, caption: "Main Stadium Scoreboard" },
+      { src: sportsLedRef5, caption: "Stadium LED Display Installation" },
+      { src: sportsLedRef6, caption: "Outdoor Stadium Information Display" },
     ],
     highlights: [
       "Perimeter & Giant Scoreboard Formats",

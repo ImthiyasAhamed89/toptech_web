@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { LED_SCREEN_PAGES } from '../data/TopTechData';
+import React, { useEffect, useRef, useState } from "react";
+import { LED_SCREEN_PAGES } from "../data/TopTechData";
 
 export default function LedScreenDropdown({ activeSlug, onSelectPage }) {
   const [open, setOpen] = useState(false);
@@ -11,13 +11,13 @@ export default function LedScreenDropdown({ activeSlug, onSelectPage }) {
         setOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
   const handleSelect = (slug) => {
     setOpen(false);
-    if (typeof onSelectPage === 'function') {
+    if (typeof onSelectPage === "function") {
       onSelectPage(slug);
     }
   };
@@ -26,12 +26,12 @@ export default function LedScreenDropdown({ activeSlug, onSelectPage }) {
     <div ref={wrapRef} className="tt-dd-wrap">
       <button
         type="button"
-        className={`tt-dd-trigger${activeSlug ? ' is-active' : ''}`}
+        className={`tt-dd-trigger${activeSlug ? " is-active" : ""}`}
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((prev) => !prev)}
       >
-        LED Screen <span className="tt-dd-caret">▾</span>
+        LED Screens <span className="tt-dd-caret">▾</span>
       </button>
 
       {open && (
@@ -43,7 +43,7 @@ export default function LedScreenDropdown({ activeSlug, onSelectPage }) {
                 <button
                   type="button"
                   role="menuitem"
-                  className={`tt-dd-item${isSelected ? ' is-selected' : ''}`}
+                  className={`tt-dd-item${isSelected ? " is-selected" : ""}`}
                   onClick={() => handleSelect(item.slug)}
                 >
                   <span className="tt-dd-item-top">

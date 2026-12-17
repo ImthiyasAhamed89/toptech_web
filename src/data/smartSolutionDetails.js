@@ -22,10 +22,10 @@ import lightingTimeImg from "../assets/smart-light-images/lighting-time.jpg";
 import smartLightImg from "../assets/smart-light-images/smart-light-intro.jpg";
 import sportsLedHero from "../assets/led-sports-images/led-sports-hero.JPG";
 import sportsLedRef1 from "../assets/led-sports-images/led-sports-ref1.jpg";
-import sportsLedRef2 from "../assets/led-sports-images/led-sports-ref2.webp";
+import sportsLedRef2 from "../assets/led-sports-images/stadium-ref2.jpg";
 import sportsLedRef3 from "../assets/led-sports-images/led-sports-ref3.jpg";
-import sportsLedRef4 from "../assets/led-sports-images/led-sports-ref4.jpg";
-import sportsLedRef5 from "../assets/led-sports-images/led-sports-ref5.jpg";
+import sportsLedRef4 from "../assets/led-sports-images/stadium-ref3.jpg";
+import sportsLedRef5 from "../assets/led-sports-images/stadium-ref1.jpg";
 import sportsLedRef6 from "../assets/led-sports-images/led-sports-ref6.jpeg";
 import smartPoleImg from "../assets/smart-poles-images/smart-poles-1.jpg";
 import smartPolesImg from "../assets/smart-poles-images/smart-poles-intro.png";
@@ -34,8 +34,8 @@ import smartPoleRefImg1 from "../assets/smart-poles-images/pole-ref1.jpg";
 import smartPoleRefImg2 from "../assets/smart-poles-images/pole-ref2.png";
 import smartParkingImg from "../assets/smartParking-images/smart-parking.jpg";
 import smartParkingIntro from "../assets/smartParking-images/smart-parking-intro.webp";
-import smartParkingImg1 from "../assets/smartParking-images/smart-parking-hero1.webp";
-import smartParkingHero from "../assets/smartParking-images/smart-parking-hero.jpg";
+import smartParkingImg1 from "../assets/smartParking-images/parking-intro1.jpeg";
+import smartParkingHero from "../assets/smartParking-images/parking-hero.jpg";
 import smartParkingRef1 from "../assets/smartParking-images/smart-parking-ref.webp";
 import smartParkingRef2 from "../assets/smartParking-images/smart-parking-ref2.jpg";
 import smartParkingRef3 from "../assets/smartParking-images/smart-parking-ref3.jpg";
@@ -98,7 +98,7 @@ export const SMART_SOLUTION_PAGES = [
     title: "Smart Street Lighting",
   },
   {
-    slug: "smart-security",
+    slug: "smart-stadium",
     title: "Smart Stadiums",
   },
 ];
@@ -378,10 +378,10 @@ export const SMART_SOLUTION_FULL_PAGES = {
     introLead:
       "The smart pole has a major role as the basic infrastructure of the smart city and is also an important part of the (5G) network construction. As a new generation of information infrastructure, it has integrated multiple functions such as cameras, advertising screens,electric charging, small base stations, etc., which can collect, transmit and issue data onlighting, security, municipal management, meteorology, environmental protection,communications, and so on.",
     introBullets: [
-      "✓ LED street lights and controllers.",
-      " ✓ Surveillance Cameras.",
-      "✓ IoT sensors, charging stations, and billboards.",
-      " ✓ Central controller / controller distributors.",
+      " LED street lights and controllers.",
+      "  Surveillance Cameras.",
+      " IoT sensors, charging stations, and billboards.",
+      " Central controller / controller distributors.",
       // 'Modular bays ready for sensors, cameras, Wi-Fi/5G, and smart controllers',
       // 'Remote diagnostics, power metering, and streamlined maintenance',
     ],
@@ -534,7 +534,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       "Engineered for reliable operation across Saudi Arabia’s demanding outdoor environments.",
     ],
     turnkeyImage: smartPolesImg,
-    modulesHeading: "PLATFORM FEATURES",
+    modulesHeading: "Platform Interface Reference – Dhyan StreetMan",
     modules: [
       { title: "Highways & Expressways", image: smartLightServiceImg },
       { title: "Streetlight Lifetime Predictor", image: lightingControlImg },
@@ -545,7 +545,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
         image: lightingTimeImg,
       },
       {
-        title: "Dimming Scheduler with Astronomical SupportSmart Pole Lighting",
+        title: "Intelligent LED Dimming Controller",
         image: lightingDimImg,
       },
     ],
@@ -556,7 +556,7 @@ export const SMART_SOLUTION_FULL_PAGES = {
       "Provides remote switching, dimming schedules, energy metering, and automated fault reporting across connected lighting nodes.",
   },
 
-  "smart-security": {
+  "smart-stadium": {
     heading: "Smart Stadiums",
     heroImage: smartStadiumImg,
     heroCaption: "smart stadiums",
@@ -615,11 +615,14 @@ export const SMART_SOLUTION_FULL_PAGES = {
     modulesHeading: "STADIUM APPLICATIONS",
     modules: [
       { title: "Arena & Pitch Lighting", image: sportsLedRef1 },
-      { title: "Perimeter & Gate Security", image: sportsLedRef2 },
-      { title: "Stadium Parking & ANPR", image: sportsLedRef3 },
-      { title: "Match-Day Control Room", image: sportsLedRef4 },
-      { title: "Canopy & Structural SHM", image: sportsLedRef5 },
-      { title: "Connected Venue Precinct", image: sportsLedRef6 },
+      { title: "Stadium Canopy & Truss Rigging", image: sportsLedRef2 },
+      { title: "LED Scoreboard & Sponsor Board", image: sportsLedRef3 },
+      { title: "Pitchside LED Screen & Stands", image: sportsLedRef4 },
+      { title: "Grandstand Giant LED Display", image: sportsLedRef5 },
+      {
+        title: "Outdoor LED Display & Venue Surroundings",
+        image: sportsLedRef6,
+      },
     ],
     centerHeading: "Smart Venue Telemetry",
     centerImage: sportsLedHero,
